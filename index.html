@@ -477,7 +477,8 @@ function setS2(on){
  if(!on){$("mini").classList.remove("on");$("panel").insertBefore($("sp"),$("alt"));rH=-1}
  else if(rSel>=0){$("mini").appendChild($("sp"));$("mini").classList.add("on")}
  document.body.classList.toggle("s2",on);$("n1").classList.toggle("on",!on);$("n2").classList.toggle("on",on)}
-const goS=n=>{if(sel>=0)return;scrub=false;rTarget=clamp(n-1,0,2)};
+function stopMusic(){try{if(ctrl)ctrl.pause()}catch(e){}rSel=-1;$("mini").classList.remove("on");if(ins>=0)eject()} // al hacer scroll o cambiar de apartado, la música se para
+const goS=n=>{if(sel>=0)return;stopMusic();scrub=false;rTarget=clamp(n-1,0,2)};
 // la rueda arrastra la transición; al soltar, se completa hacia el lado al que ibas
 
 /* ===== tercer scroll: se abren las cajas y caen los CD ===== */
@@ -563,7 +564,7 @@ function s3Frame(sps,dt){
 // reloj ↔ discos: avanza paso a paso mientras haces scroll.
 let scrub=false,lockG=false,lastW=0,jumpT=0;
 function jump(t){scrub=false;rTarget=t;lockG=true;jumpT=performance.now()}
-const drag=dy=>{if(sel>=0||dragging||!dy)return;const now=performance.now();lastW=now;if(lockG)return;
+const drag=dy=>{if(sel>=0||dragging||!dy)return;const now=performance.now();lastW=now;if(lockG)return;stopMusic();
  if(dy>0){if(rTarget<1){jump(1);return}scrub=true;rTarget=clamp(rTarget+dy*1.2,1,2)}
  else{if(rTarget<=1){if(rTarget>0)jump(0);return}const nt=rTarget+dy*1.2;scrub=true;
   if(nt<=1){rTarget=1;lockG=true;jumpT=now}else rTarget=nt}};
