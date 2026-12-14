@@ -75,7 +75,8 @@ body.s2 .pin .hint,body.s2 .s1hint{opacity:0;pointer-events:none;transition:opac
 .pin2 .nav button{background:none;border:0;color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit;opacity:.35;cursor:pointer}
 .pin2 .nav button.on{opacity:1}
 .ring{position:absolute;left:50%;top:50%;width:0;height:0;perspective:5000px}
-.rc{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform;opacity:0}
+.rc{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform;--o:0}
+.rc>.f{opacity:var(--o)} /* la opacidad va en cada cara: en la caja aplanaría el 3D y se verían de canto */
 .f.cover .ph{position:absolute;left:4.2%;top:4.2%;width:91.6%;height:91.6%;display:flex;align-items:center;justify-content:center;padding:8%;text-align:center}
 .f.cover .ph span{font-size:max(7px,.85vmin);font-weight:600;line-height:1.05;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
 .rc .cv{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:#d9dcde;box-shadow:0 10px 22px -10px rgba(60,20,50,.45),0 0 0 1px rgba(0,0,0,.06);backface-visibility:visible}
@@ -447,7 +448,7 @@ function rFrame(now){
  const on3=PP>1.05||(s3On&&PP>1.02);if(on3!==s3On){s3On=on3;setS3(on3)}
  {const bc=document.body.classList;if(bc.contains("s2done")!==(rps>.92))bc.toggle("s2done",rps>.92);if(bc.contains("s3done")!==(PP>1.92))bc.toggle("s3done",PP>1.92);
   const mid=PP>1.12&&PP<1.6;if(bc.contains("s3mid")!==mid){bc.toggle("s3mid",mid);document.querySelectorAll(".nav3 button").forEach(b=>b.classList.toggle("on",b.dataset.g===(mid?"2.5":"3")))}}
- if(rps<=0){s3Frame(0,dt);if(rWas){rWas=0;rcs.forEach(o=>{o.c.style.opacity=0;o.h.style.opacity=0;if(o.m>=0&&cases[o.m]){cases[o.m].wrap.style.transition="none";cases[o.m].wrap.style.opacity=""}});scn.style.opacity="";scn.style.transform="";scn.style.transition=""}return}
+ if(rps<=0){s3Frame(0,dt);if(rWas){rWas=0;rcs.forEach(o=>{o.c.style.setProperty("--o",0);o.h.style.opacity=0;if(o.m>=0&&cases[o.m]){cases[o.m].wrap.style.transition="none";cases[o.m].wrap.style.opacity=""}});scn.style.opacity="";scn.style.transform="";scn.style.transition=""}return}
  rWas=1;
  scn.style.transition="none";const rq=ease(clamp(rps/.6,0,1)),rg=1-.3*rq;scn.style.opacity=(1-ease(clamp(rps/.5,0,1))).toFixed(3);scn.style.transform="scale("+rg.toFixed(3)+")";
  const t=(now-rT0)/1000,cur=new Date().getHours(),oy=innerHeight*.02;
@@ -465,7 +466,7 @@ function rFrame(now){
   o.cx=X;o.cy=Y;o.tilt=tilt;o.rot=rot;o.sz3=rSize*(1+e*.9+(o.k===cur?.15:0));
   const f3=ease(clamp(sps/.3,0,1));if(sps>0){if(o.s3>=0)op=0;else{op*=1-f3;sc*=1-.4*f3;z-=900*f3}}
   const S3=sc.toFixed(3);
-  o.c.style.opacity=op;
+  o.c.style.setProperty("--o",op);
   o.c.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,"+(z+e*120*p).toFixed(1)+"px) rotateZ("+rot.toFixed(2)+"deg) rotateX("+rx.toFixed(1)+"deg) rotateY("+(ry+tilt).toFixed(1)+"deg) scale3d("+S3+","+S3+","+S3+")";
   o.c.style.zIndex=e>.05?50:(o.m>=0?30-o.ord:1);o.c.style.pointerEvents=o.v>.4?"auto":"none";o.c.style.cursor="pointer";o.c.classList.toggle("now",o.k===cur&&lp>.99);
   o.h.style.opacity=(clamp(lp*2-1,0,1)*(1-f3)).toFixed(2);o.h.style.pointerEvents=lp>.95?"auto":"none";o.h.style.left=(X-rSize*.55)+"px";o.h.style.top=(Y-rSize*.55)+"px"});
