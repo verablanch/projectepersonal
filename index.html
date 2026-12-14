@@ -95,7 +95,7 @@ body.s2 .pin .hint,body.s2 .s1hint{opacity:0;pointer-events:none;transition:opac
 .clk .sg{margin-top:.5rem;font-size:clamp(1rem,1.6vw,1.35rem);font-weight:500;letter-spacing:-.01em;min-height:1.4em}
 .clk .sa{margin-top:.15rem;font-size:13px;opacity:.75;min-height:1.2em}
 .clk .sp2{margin-top:.5rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;min-height:1.2em}
-.mini{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);width:min(24rem,60vw);opacity:0;pointer-events:none;transition:opacity .4s}
+.mini{position:absolute;left:clamp(1rem,3vw,2.5rem);bottom:1.2rem;width:min(22rem,40vw);opacity:0;pointer-events:none;transition:opacity .4s}
 .mini.on{opacity:1;pointer-events:auto}
 .mini #sp{margin:0;min-height:0}
 .s2hint{position:absolute;right:2.2rem;bottom:1.6rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink);text-align:right;line-height:1.7}
@@ -141,7 +141,7 @@ body.s3 .cdw .cd3{pointer-events:auto;cursor:grab;touch-action:none}
 .cap3,.ej3{position:absolute;bottom:clamp(1rem,3vh,2rem);font-size:14px;padding:.7rem 1rem;border:1px solid rgba(95,0,50,.16);border-radius:6px;background:rgba(255,255,255,.45);color:var(--ink);margin:0}
 .cap3{left:clamp(1rem,3vw,2.5rem);max-width:min(26rem,44vw)}
 .ej3{right:clamp(1rem,3vw,2.5rem);font:inherit;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.pl3{position:absolute;right:clamp(1rem,3vw,2.5rem);bottom:5.2rem;width:min(20rem,42vw);display:none}
+.pl3{position:absolute;left:clamp(1rem,3vw,2.5rem);bottom:5.2rem;width:min(20rem,42vw);display:none}
 .pl3.on{display:block}
 .pl3 #sp{margin:0;min-height:0}
 .pin3 .t3,.nav3,.tip3,.cap3,.ej3,.pl3{opacity:0;transition:opacity .3s}
