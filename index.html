@@ -439,14 +439,14 @@ function rFrame(now){
  // muelle críticamente amortiguado: sigue a la rueda/scroll con suavidad
  if(PP<=0.0005&&rTarget>0&&PV>=0){if(rBS!==W)rBuild();rStarts()}
  if(lockG&&now-lastW>220&&now-jumpT>650)lockG=false;
- const K=scrub?8:5,C=2*Math.sqrt(K);
+ const K=scrub?6:4,C=2*Math.sqrt(K);
  PV+=(K*(rTarget-PP)-C*PV)*dt;PP+=PV*dt;
  if(Math.abs(rTarget-PP)<.006&&Math.abs(PV)<.03){PP=rTarget;PV=0}
  PP=clamp(PP,0,2);rps=clamp(PP,0,1);const sps=clamp(PP-1,0,1);
  const on=rps>.55||(rOn&&rps>.45);if(on!==rOn){rOn=on;setS2(on)}
  const on3=PP>1.05||(s3On&&PP>1.02);if(on3!==s3On){s3On=on3;setS3(on3)}
  {const bc=document.body.classList;if(bc.contains("s2done")!==(rps>.92))bc.toggle("s2done",rps>.92);if(bc.contains("s3done")!==(PP>1.92))bc.toggle("s3done",PP>1.92);
-  const mid=Math.abs(PP-1.5)<.05;if(bc.contains("s3mid")!==mid){bc.toggle("s3mid",mid);document.querySelectorAll(".nav3 button").forEach(b=>b.classList.toggle("on",b.dataset.g===(mid?"2.5":"3")))}}
+  const mid=PP>1.12&&PP<1.6;if(bc.contains("s3mid")!==mid){bc.toggle("s3mid",mid);document.querySelectorAll(".nav3 button").forEach(b=>b.classList.toggle("on",b.dataset.g===(mid?"2.5":"3")))}}
  if(rps<=0){s3Frame(0,dt);if(rWas){rWas=0;rcs.forEach(o=>{o.c.style.opacity=0;o.h.style.opacity=0;if(o.m>=0&&cases[o.m]){cases[o.m].wrap.style.transition="none";cases[o.m].wrap.style.opacity=""}});scn.style.opacity="";scn.style.transform="";scn.style.transition=""}return}
  rWas=1;
  scn.style.transition="none";const rq=ease(clamp(rps/.6,0,1)),rg=1-.3*rq;scn.style.opacity=(1-ease(clamp(rps/.5,0,1))).toFixed(3);scn.style.transform="scale("+rg.toFixed(3)+")";
@@ -523,7 +523,6 @@ D3.forEach(d=>{
 });
 function s3Frame(sps,dt){
  if(sps<=0){if(s3Was){s3Was=0;bk3.style.opacity=0;drv.style.opacity=0;D3.forEach(d=>{d.jc.style.opacity=0;d.cd.style.opacity=0})}return}
- sps=sps<.5?sps*.6:.3+(sps-.5)*1.4; // parada en .5 ("Mi semana y la música"): cajas en fila, aún cerradas
  s3Was=1;const G=g3(),settled=sps>=.985;
  if(!settled){if(ins>=0)eject();if(dragging){dragging.d.cd.classList.remove("drag");dragging=null}}
  bk3.style.opacity=ease(clamp((sps-.05)/.4,0,1)).toFixed(3);
@@ -564,9 +563,9 @@ function s3Frame(sps,dt){
 let scrub=false,lockG=false,lastW=0,jumpT=0;
 function jump(t){scrub=false;rTarget=t;lockG=true;jumpT=performance.now()}
 const drag=dy=>{if(sel>=0||dragging||!dy)return;const now=performance.now();lastW=now;if(lockG)return;
- if(dy>0){if(rTarget<1){jump(1);return}scrub=true;const nt=clamp(rTarget+dy*1.2,1,2);if(rTarget<1.5&&nt>=1.5){rTarget=1.5;lockG=true;jumpT=now}else rTarget=nt}
+ if(dy>0){if(rTarget<1){jump(1);return}scrub=true;rTarget=clamp(rTarget+dy*1.2,1,2)}
  else{if(rTarget<=1){if(rTarget>0)jump(0);return}const nt=rTarget+dy*1.2;scrub=true;
-  if(nt<=1){rTarget=1;lockG=true;jumpT=now}else if(rTarget>1.5&&nt<=1.5){rTarget=1.5;lockG=true;jumpT=now}else rTarget=nt}};
+  if(nt<=1){rTarget=1;lockG=true;jumpT=now}else rTarget=nt}};
 addEventListener("wheel",e=>{let d=e.deltaY;if(e.deltaMode===1)d*=33;drag(clamp(d,-120,120)/(innerHeight*2.4))},{passive:true});
 const STOPS=[0,1,1.5,2];
 addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="PageDown"){const s=STOPS.find(v=>v>rTarget+.01);if(s!=null)goS(s+1)}if(e.key==="ArrowUp"||e.key==="PageUp"){const s=[...STOPS].reverse().find(v=>v<rTarget-.01);if(s!=null)goS(s+1)}});
