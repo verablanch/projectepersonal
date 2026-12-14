@@ -148,6 +148,7 @@ body.s3 .cdw .cd3{pointer-events:auto;cursor:grab;touch-action:none}
 body.s3mid .pin3 .t4,body.s3mid .nav3{opacity:1;transition:opacity .6s}
 body.s3done .pin3 .t3,body.s3done .nav3,body.s3done .tip3,body.s3done .cap3,body.s3done .ej3,body.s3done .pl3{opacity:1;transition:opacity .6s}
 @media (max-width:700px){.cap3{display:none}}
+@media (max-width:600px){.pin2 .nav{top:3.2rem;gap:1.2rem}.s2hint{left:1rem;right:1rem;font-size:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -214,7 +215,8 @@ const SONGS=[["6k436htnE7M4QXXWOjhTYZ", "La Pared", "Cupido", 92, 1, 2],
  ["1XesL8rUxZyMhlbGF4HZcc", "Balasera Santana", "ABHIR", 37, 10, 1],
  ["6lFZbCc7pn6Lme1NP7qQqQ", "You Can't Always Get What You Want", "The Rolling Stones", 36, 9, 1],
  ["5lh9xi8Y8lJHV3iAriJv92", "Cadillac solitario - Live", "Loquillo Y Los Trogloditas", 24, 8, 0]];
-const COVERS=window.COVERS||Array.from({length:19},(_,i)=>"img/portadas/"+String(i+1).padStart(2,"0")+".jpg");
+const IMG=""; // carpeta de las portadas: "" = junto a index.html (así están en GitHub)
+const COVERS=window.COVERS||Array.from({length:19},(_,i)=>IMG+String(i+1).padStart(2,"0")+".jpg");
 const PHC=[["#EAA2E5","#5F0032"],["#E8F9A2","#5F0032"],["#5F0032","#EFEFEF"]],phMemo={};
 function phCover(i){if(phMemo[i])return phMemo[i];const s=SONGS[i],[bg,fg]=PHC[s[5]||0],c=document.createElement("canvas");c.width=c.height=480;const g=c.getContext("2d");
  g.fillStyle=bg;g.fillRect(0,0,480,480);g.fillStyle=fg;g.textAlign="center";g.textBaseline="middle";
@@ -405,7 +407,8 @@ function rStarts(){const R=ring.getBoundingClientRect();
   const zc=-wx*Math.sin(VIEW.ry*Math.PI/180)*Math.cos(VIEW.rx*Math.PI/180),f=(PERS-zc)/PERS;
   o.sx=((a.left+a.right+b.left+b.right)/4-R.left)*f;o.sy=((a.top+a.bottom+b.top+b.bottom)/4-R.top)*f;o.sz=zc;o.s0=W/rBS})}
 let rH=-1,rSel=-1,rSize=64,rRx=300,rRy=260,rT0=performance.now();
-const rLay=()=>{const w=innerWidth,h=innerHeight;rRy=Math.min(h*.37,w*.32);rRx=Math.min(w*.33,rRy*1.3);rSize=Math.round(clamp(Math.min(w,h)*.078,38,92));
+const rLay=()=>{const w=innerWidth,h=innerHeight;rRy=rRx=Math.min(h*.37,w*.38); // siempre un círculo, no se estira con la pantalla
+ rSize=Math.round(clamp(Math.min(w,h)*.078,38,92));
  rcs.forEach(o=>{o.h.style.width=o.h.style.height=rSize*1.1+"px"});rBuild()};
 let rTm=0;
 const rIn=k=>{clearTimeout(rTm);rH=k},rOut=k=>{clearTimeout(rTm);rTm=setTimeout(()=>{if(rH===k)rH=-1},140)};
