@@ -1,21 +1,27 @@
 # My Daily Frequencies
 
-Proyecto personal que relaciona mi rutina semanal con mi historial de escucha de Spotify (27 de octubre de 2025 – 27 de octubre de 2026).
+Proyecto personal de Vera Blanch Rodà. Una web que relaciona mi rutina semanal con mi historial de escucha de Spotify (27 de octubre de 2025 – 27 de octubre de 2026).
 
-## Cómo verlo
-Abre `index.html` en el navegador con conexión a internet (carga Inter, GSAP y Lenis desde CDN y usa el reproductor de Spotify). También se puede publicar con GitHub Pages desde la rama `main`.
+**Web publicada:** https://verablanch.github.io/projectepersonal/
 
-## Apartados
-Portada · Rutina · Escuchas (cifras y 12 canciones) · Franjas · Artistas · Constancia · Contacto.
+## Cómo funciona
+La web tiene tres scrolls:
+1. **Álbumes.** Un carrusel de 24 cajas de CD en 3D con las canciones que más he escuchado. Al pulsar una caja se abre y suena la canción.
+2. **Horas.** Las cajas forman un reloj de 24 horas: la canción que más escucho en cada hora. Al pasar el ratón aparece la hora a la que suelo escucharla.
+3. **Mi semana y la música.** Siete discos, uno por día. Se meten en el lector arrastrándolos o pulsándolos.
 
-## Archivos
-- `index.html`, `style.css`, `script.js`: la web.
-- `img/portadas/`: portadas de las 12 canciones (`01.jpg` … `12.jpg`, mismo orden que en la web).
-- `log.md`, `contexto.md`, `memoria.md`, `personalidad.md`: notas de trabajo del proyecto.
-- El PDF de la entrega de investigación.
+La música suena con el reproductor de Spotify y solo cuando se pulsa un disco; al hacer scroll se para.
+
+## Estructura del repositorio
+```
+index.html            la web (HTML, CSS y JavaScript en un solo archivo, sin librerías)
+img/portadas/         portadas de las canciones (01.jpg … 19.jpg)
+docs/                 entrega de investigación (PDF)
+docs/notas/           notas de trabajo del proyecto
+```
 
 ## Datos
-Las cifras de la web están calculadas a partir del historial de Spotify y escritas directamente en el HTML. Los archivos originales de Spotify **no** se incluyen en el repositorio porque contienen datos personales (pagos, identidad, mensajes).
+Las cifras y las listas de canciones están calculadas a partir de mi historial de Spotify y escritas directamente en `index.html` (listas `SONGS`, `HS` y `PICK`). Los archivos originales de Spotify no se incluyen porque contienen datos personales.
 
 ## Paleta
-Gallery `#EFEFEF` · Lavender Rose `#EAA2E5` · Tidal `#E8F9A2` · Mulberry Wood `#5F0032`.
+Gallery `#EFEFEF` · Lavender Rose `#EAA2E5` · Tidal `#E8F9A2` · Mulberry Wood `#5F0032` · Tipografía: Inter.

@@ -216,7 +216,7 @@ const SONGS=[["6k436htnE7M4QXXWOjhTYZ", "La Pared", "Cupido", 92, 1, 2],
  ["1XesL8rUxZyMhlbGF4HZcc", "Balasera Santana", "ABHIR", 37, 10, 1],
  ["6lFZbCc7pn6Lme1NP7qQqQ", "You Can't Always Get What You Want", "The Rolling Stones", 36, 9, 1],
  ["5lh9xi8Y8lJHV3iAriJv92", "Cadillac solitario - Live", "Loquillo Y Los Trogloditas", 24, 8, 0]];
-const IMG=""; // carpeta de las portadas: "" = junto a index.html (así están en GitHub)
+const IMG="img/portadas/"; // carpeta de las portadas: "" = junto a index.html (así están en GitHub)
 const COVERS=window.COVERS||Array.from({length:19},(_,i)=>IMG+String(i+1).padStart(2,"0")+".jpg");
 const PHC=[["#EAA2E5","#5F0032"],["#E8F9A2","#5F0032"],["#5F0032","#EFEFEF"]],phMemo={};
 function phCover(i){if(phMemo[i])return phMemo[i];const s=SONGS[i],[bg,fg]=PHC[s[5]||0],c=document.createElement("canvas");c.width=c.height=480;const g=c.getContext("2d");
