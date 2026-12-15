@@ -164,6 +164,61 @@ body.s3done .pin3 .t3,body.s3done .nav3,body.s3done .tip3,body.s3done .cap3,body
 @media (max-width:700px){.cap3{display:none}}
 @media (max-width:600px){.pin2 .nav{top:3.2rem;gap:1.2rem}.s2hint{left:1rem;right:1rem;font-size:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== cuarto scroll: ¿cuál es mi artista más escuchado? (colores invertidos) ===== */
+.pin4{position:fixed;inset:0;z-index:95;display:none;color:#EFEFEF;background:radial-gradient(120% 90% at 50% 40%,#6d0a3c 0%,#5F0032 38%,#2a0016 100%);clip-path:inset(100% 0 0 0);pointer-events:none}
+.pin4.vis{display:block}
+body.s4 .pin4{pointer-events:auto}
+.pin4 .top4{position:absolute;left:clamp(1.2rem,4vw,3.2rem);top:1.5rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.pin4 .nav3{opacity:1}
+.pin4 .nav3 button{color:#EFEFEF}
+.q5{position:absolute;inset:4rem 0 0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(.6rem,5vh,3rem) clamp(1.2rem,4vw,3.2rem) 3rem;-webkit-mask:linear-gradient(transparent,#000 1.6rem);mask:linear-gradient(transparent,#000 1.6rem);opacity:0;transform:translateY(18px)}
+.q5 .ey{margin:0 0 .8rem;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:#E8F9A2}
+.q5 .qt{margin:0;max-width:16ch;font-size:clamp(2rem,4.4vw,4rem);line-height:1;letter-spacing:-.035em;font-weight:500}
+.q5 .qh{margin:1rem 0 0;font-size:15px;opacity:.75}
+.art4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.8rem,2vw,1.8rem);margin-top:clamp(1.8rem,5vh,3.4rem);max-width:72rem}
+.a4{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;appearance:none;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:opacity .4s,transform .4s}
+.a4 .cv{position:relative;display:block;aspect-ratio:1;margin-bottom:.8rem}
+.a4 .cv i{position:absolute;inset:0;background:center/cover;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .35s}
+.a4 .cv i:nth-child(2){transform:translate(9%,-7%) rotate(6deg);z-index:-1;filter:brightness(.8)}
+.a4 b{display:block;font-size:clamp(1rem,1.6vw,1.35rem);font-weight:500;letter-spacing:-.02em}
+.a4 small{display:block;margin-top:.2rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.a4:hover .cv i:first-child,.a4:focus-visible .cv i:first-child{transform:translateY(-6px)}
+.a4:focus-visible{outline:2px solid #E8F9A2;outline-offset:6px}
+.q5.done .a4{cursor:default}
+.q5.done .a4:not(.pick):not(.win){opacity:.28}
+.a4 .tag{align-self:flex-start;display:none;margin-top:.5rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.q5.done .a4.win .tag{display:inline-block;background:#E8F9A2;color:#5F0032;padding:.25rem .5rem;border-radius:3px}
+.q5.done .a4.pick:not(.win) .tag{display:inline-block;background:#EAA2E5;color:#5F0032;padding:.25rem .5rem;border-radius:3px}
+.res4{display:none;margin-top:clamp(2rem,5vh,3.4rem);max-width:72rem;border-top:1px solid rgba(239,239,239,.25);padding-top:clamp(1.6rem,4vh,2.6rem)}
+.q5.done .res4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.6rem,4vw,4rem);animation:in4 .7s both}
+@keyframes in4{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vd{margin:0;font-size:clamp(2rem,4vw,3.4rem);line-height:1;letter-spacing:-.035em;font-weight:500}
+.vd.ok{color:#E8F9A2}.vd.ko{color:#EAA2E5}
+.vs{margin:.8rem 0 0;font-size:15px;line-height:1.45;opacity:.85;max-width:34rem}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.6rem;margin:1.8rem 0 0}
+.nums div b{display:block;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1;letter-spacing:-.03em;font-weight:500}
+.nums div span{display:block;margin-top:.35rem;font-size:12px;line-height:1.35;opacity:.75}
+.again{margin-top:1.8rem;appearance:none;background:none;border:1px solid rgba(239,239,239,.35);color:inherit;font:inherit;font-size:14px;padding:.65rem 1rem;border-radius:6px;cursor:pointer}
+.again:hover{background:rgba(239,239,239,.1)}
+.ch4 h3{margin:0 0 .9rem;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;opacity:.75}
+.ch4+.ch4{margin-top:1.8rem}
+.bars{display:flex;align-items:flex-end;gap:4px;height:92px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:.35rem}
+.bars i{display:block;width:100%;background:rgba(239,239,239,.28);border-radius:2px 2px 0 0;transform-origin:bottom;animation:gr .8s cubic-bezier(.2,.8,.2,1) both}
+.bars i.pk{background:#E8F9A2}
+.bars small{font-size:10px;opacity:.7;letter-spacing:.04em}
+.bars.h24{gap:2px;height:80px}
+.bars.h24 small{font-size:9px}
+@keyframes gr{from{transform:scaleY(0)}to{transform:none}}
+.hl{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.4}
+.hl li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid rgba(239,239,239,.14)}
+.hl li span{opacity:.75}
+.hl li b{font-weight:500;text-align:right}
+.bk4{position:absolute;right:clamp(1.2rem,4vw,3.2rem);bottom:1.2rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+@media (max-width:900px){.q5.done .res4{grid-template-columns:1fr}.art4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.pin4 .top4{display:none}}
+@media (max-width:560px){.art4{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{gap:1rem}.bk4{display:none}}
 </style>
 </head>
 <body>
@@ -184,7 +239,7 @@ body.s3done .pin3 .t3,body.s3done .nav3,body.s3done .tip3,body.s3done .cap3,body
 </main>
 <main class="pin2" id="pin2">
   <div class="top">My Daily Frequencies</div>
-  <nav class="nav"><button type="button" id="n1">Álbumes</button><button type="button" id="n2" class="on">Horas</button><button type="button" id="n4">Semana</button><button type="button" id="n3">Discos</button></nav>
+  <nav class="nav"><button type="button" id="n1">Álbumes</button><button type="button" id="n2" class="on">Horas</button><button type="button" id="n4">Semana</button><button type="button" id="n3">Discos</button><button type="button" id="n5">Artista</button></nav>
   <div class="ring" id="ring"></div>
   <div class="clk" id="clk"><div class="tm" id="tm">00:00</div><div class="rg" id="rg"></div><div class="sg" id="sg"></div><div class="sa" id="sa"></div><div class="sp2" id="sp2"></div></div>
   <div class="mini" id="mini"></div>
@@ -195,13 +250,49 @@ body.s3done .pin3 .t3,body.s3done .nav3,body.s3done .tip3,body.s3done .cap3,body
   <h2 class="t3">Siete<br>discos</h2>
   <h2 class="t4">Mi semana<br>y la música</h2>
   <p class="q4">¿Qué escucho cada día de la semana según lo que hago?<span>Scrollea para saberlo ↓</span></p>
-  <nav class="nav3"><button type="button" data-g="1">Álbumes</button><button type="button" data-g="2">Horas</button><button type="button" data-g="2.5">Semana</button><button type="button" data-g="3" class="on">Discos</button></nav>
+  <nav class="nav3"><button type="button" data-g="1">Álbumes</button><button type="button" data-g="2">Horas</button><button type="button" data-g="2.5">Semana</button><button type="button" data-g="3" class="on">Discos</button><button type="button" data-g="4">Artista</button></nav>
   <div class="st3" id="st3"><div class="drv" id="drv"><svg viewBox="0 0 300 330" aria-hidden="true"><defs><linearGradient id="g3m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcdee0"/><stop offset=".55" stop-color="#b4b7ba"/><stop offset="1" stop-color="#909497"/></linearGradient><linearGradient id="g3t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19191b"/><stop offset=".5" stop-color="#2d2d30"/><stop offset="1" stop-color="#19191b"/></linearGradient><radialGradient id="g3r" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#252528"/><stop offset="1" stop-color="#141416"/></radialGradient><linearGradient id="g3f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eee8da"/><stop offset="1" stop-color="#bdb5a4"/></linearGradient></defs><rect x="18" y="40" width="264" height="270" fill="url(#g3t)" stroke="#3c3c40" stroke-width="2"/><circle cx="150" cy="185" r="122" fill="url(#g3r)" stroke="#3a3a3e" stroke-width="2"/><circle cx="150" cy="185" r="106" fill="none" stroke="#2f2f33" stroke-width="1.5"/><path d="M112 40 V188 A38 38 0 0 0 188 188 V40 Z" fill="#050505"/><rect x="56" y="270" width="42" height="12" rx="6" fill="#0b0b0c"/><rect x="202" y="270" width="42" height="12" rx="6" fill="#0b0b0c"/><rect x="140" y="292" width="20" height="8" rx="2" fill="#101011"/><rect x="6" y="306" width="288" height="18" rx="2" fill="url(#g3f)"/><rect x="0" y="0" width="300" height="44" fill="url(#g3m)"/><rect x="0" y="40" width="300" height="5" fill="#6c7073"/><rect x="-2" y="38" width="12" height="16" fill="#c9ccce"/><rect x="290" y="38" width="12" height="16" fill="#c9ccce"/><circle cx="22" cy="21" r="7" fill="#a0a4a7" stroke="#6f7376" stroke-width="1.5"/><circle cx="278" cy="21" r="7" fill="#a0a4a7" stroke="#6f7376" stroke-width="1.5"/></svg></div></div>
   <div class="tip3" id="tip3" aria-live="polite"><div class="dn" id="dn"></div><div class="dt"><span id="tipt">Mete un disco para empezar.</span><p id="dd"></p><a id="tipa" href="#" target="_blank" rel="noopener">Abrir en Spotify ↗</a></div></div>
   <div class="pl3" id="pl3"></div>
   <p class="cap3">Arrastra un disco hasta la bandeja, o púlsalo, para escucharlo.</p>
   <button class="ej3" id="ej3" type="button">Volver al reloj ↑</button>
 </main>
+<main class="pin4" id="pin4" aria-label="¿Cuál es mi artista más escuchado?">
+  <div class="top4">My Daily Frequencies</div>
+  <nav class="nav3"><button type="button" data-g="1">Álbumes</button><button type="button" data-g="2">Horas</button><button type="button" data-g="2.5">Semana</button><button type="button" data-g="3">Discos</button><button type="button" data-g="4" class="on">Artista</button></nav>
+  <div class="q5" id="q5">
+    <p class="ey">Una última pregunta</p>
+    <h2 class="qt">¿Cuál crees que ha sido mi artista más escuchado?</h2>
+    <p class="qh">Son los artistas de los siete discos. Elige uno.</p>
+    <div class="art4" id="art4"></div>
+    <section class="res4" id="res4" aria-live="polite">
+      <div>
+        <p class="vd" id="vd"></p>
+        <p class="vs" id="vs"></p>
+        <div class="nums">
+          <div><b>4.698 min</b><span>escuchando a Rojuu: 78 horas y 18 minutos</span></div>
+          <div><b>1.879</b><span>reproducciones de 66 canciones suyas</span></div>
+          <div><b>275 días</b><span>de 363 con música le puse al menos una vez</span></div>
+          <div><b>9 %</b><span>de todo lo que escuché en el año, n.º 1 de 1.231 artistas</span></div>
+        </div>
+        <button class="again" id="again" type="button">Volver a intentarlo</button>
+      </div>
+      <div>
+        <div class="ch4"><h3>Minutos por día de la semana</h3><div class="bars" id="bw"></div></div>
+        <div class="ch4"><h3>Minutos por hora del día</h3><div class="bars h24" id="bh"></div></div>
+        <div class="ch4"><h3>Datos</h3><ul class="hl">
+          <li><span>Su día de la semana</span><b>Jueves · 773 min</b></li>
+          <li><span>Su hora</span><b>De 16:00 a 17:00</b></li>
+          <li><span>Día récord</span><b>24 sept. 2026 · 3 h 3 min</b></li>
+          <li><span>Mejor mes</span><b>Septiembre 2026 · 987 min</b></li>
+          <li><span>Canción más escuchada</span><b>UN PASEO MÁS · 289 min</b></li>
+        </ul></div>
+      </div>
+    </section>
+  </div>
+  <div class="bk4">↑ Sube para volver a los discos</div>
+</main>
+
 <script>
 (()=>{
 "use strict";
@@ -457,11 +548,11 @@ function rFrame(now){
  const K=scrub?6:4,C=2*Math.sqrt(K);
  PV+=(K*(rTarget-PP)-C*PV)*dt;PP+=PV*dt;
  if(Math.abs(rTarget-PP)<.006&&Math.abs(PV)<.03){PP=rTarget;PV=0}
- PP=clamp(PP,0,2);rps=clamp(PP,0,1);const sps=clamp(PP-1,0,1);
+ PP=clamp(PP,0,3);rps=clamp(PP,0,1);const sps=clamp(PP-1,0,1);
  const on=rps>.55||(rOn&&rps>.45);if(on!==rOn){rOn=on;setS2(on)}
  const on3=PP>1.05||(s3On&&PP>1.02);if(on3!==s3On){s3On=on3;setS3(on3)}
  {const bc=document.body.classList;if(bc.contains("s2done")!==(rps>.92))bc.toggle("s2done",rps>.92);if(bc.contains("s3done")!==(PP>1.92))bc.toggle("s3done",PP>1.92);
-  const mid=PP>1.12&&PP<1.6;if(bc.contains("s3mid")!==mid){bc.toggle("s3mid",mid);document.querySelectorAll(".nav3 button").forEach(b=>b.classList.toggle("on",b.dataset.g===(mid?"2.5":"3")))}}
+  s4Frame(clamp(PP-2,0,1));const mid=PP>1.12&&PP<1.6;if(bc.contains("s3mid")!==mid){bc.toggle("s3mid",mid);document.querySelectorAll(".pin3 .nav3 button").forEach(b=>b.classList.toggle("on",b.dataset.g===(mid?"2.5":"3")))}}
  if(rps<=0){s3Frame(0,dt);if(rWas){rWas=0;rcs.forEach(o=>{o.c.style.setProperty("--o",0);o.h.style.opacity=0;if(o.m>=0&&cases[o.m]){cases[o.m].wrap.style.transition="none";cases[o.m].wrap.style.opacity=""}});scn.style.opacity="";scn.style.transform="";scn.style.transition=""}return}
  rWas=1;
  scn.style.transition="none";const rq=ease(clamp(rps/.6,0,1)),rg=1-.3*rq;scn.style.opacity=(1-ease(clamp(rps/.5,0,1))).toFixed(3);scn.style.transform="scale("+rg.toFixed(3)+")";
@@ -492,7 +583,7 @@ function setS2(on){
  else if(rSel>=0){$("mini").appendChild($("sp"));$("mini").classList.add("on")}
  document.body.classList.toggle("s2",on);$("n1").classList.toggle("on",!on);$("n2").classList.toggle("on",on)}
 function stopMusic(){try{if(ctrl)ctrl.pause()}catch(e){}rSel=-1;$("mini").classList.remove("on");if(ins>=0)eject()} // al hacer scroll o cambiar de apartado, la música se para
-const goS=n=>{if(sel>=0)return;stopMusic();scrub=false;rTarget=clamp(n-1,0,2)};
+const goS=n=>{if(sel>=0)return;stopMusic();scrub=false;rTarget=clamp(n-1,0,3)};
 // la rueda arrastra la transición; al soltar, se completa hacia el lado al que ibas
 
 /* ===== tercer scroll: se abren las cajas y caen los CD ===== */
@@ -590,22 +681,51 @@ function s3Frame(sps,dt){
   d.cd.style.zIndex=dragging&&dragging.d===d?90:(ins===j?60:40+d.z);
   d.cd.classList.toggle("spin",ins===j&&settled)});
 }
+
+/* ===== cuarto scroll: ¿cuál es mi artista más escuchado? ===== */
+// [artista, portadas de sus discos, minutos, reproducciones, puesto en el año] · datos del historial de Spotify (27 oct 2025 – 27 oct 2026)
+const ART=[["xicu",[2,7],2429,992,3],["RALY",[5],2262,1030,4],["Rojuu",[3,17],4698,1879,1],["Judeline",[4],654,289,16],["yyy891",[19],471,274,23]];
+const RW=[657,716,645,773,562,708,638],RWL=["L","M","X","J","V","S","D"];
+const RH=[172,46,54,34,23,15,30,78,193,254,155,307,302,414,236,214,459,225,166,248,406,261,213,194];
+const pin4=$("pin4"),q5=$("q5"),fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+ART.forEach((a,k)=>{const b=document.createElement("button");b.type="button";b.className="a4";b.dataset.k=k;
+ b.innerHTML='<span class="cv">'+a[1].map(n=>'<i style="background-image:url('+COVERS[n-1]+')"></i>').join("")+'</span><b>'+a[0]+'</b><small>'+a[1].length+(a[1].length>1?" discos":" disco")+'</small><span class="tag"></span>';
+ b.addEventListener("click",()=>answer(k));$("art4").appendChild(b)});
+function bars(el,vals,labels,every){const mx=Math.max(...vals);el.innerHTML=vals.map((v,i)=>'<div title="'+labels[i]+': '+fmt(v)+' min"><i class="'+(v===mx?"pk":"")+'" style="height:'+(v/mx*100*.82).toFixed(1)+'%;animation-delay:'+(i*0.025).toFixed(3)+'s"></i><small>'+(i%every?"&nbsp;":labels[i])+'</small></div>').join("")}
+function answer(k){if(q5.classList.contains("done"))return;const a=ART[k],ok=a[0]==="Rojuu";
+ document.querySelectorAll(".a4").forEach(b=>{const j=+b.dataset.k,w=ART[j][0]==="Rojuu";b.classList.toggle("win",w);b.classList.toggle("pick",j===k);b.setAttribute("aria-disabled","true");
+  b.querySelector(".tag").textContent=w?"El más escuchado":(j===k?"Tu respuesta":"")});
+ $("vd").className="vd "+(ok?"ok":"ko");$("vd").textContent=ok?"¡Sí, es Rojuu!":"No, es Rojuu.";
+ $("vs").textContent=ok?"Has acertado: es, con diferencia, el artista que más he escuchado este año. El segundo, bosco herrero, se queda en 3.999 minutos.":
+  "Has elegido a "+a[0]+": "+fmt(a[2])+" minutos, el n.º "+a[4]+" de mi año. Rojuu le saca "+fmt(4698-a[2])+" minutos.";
+ bars($("bw"),RW,RWL,1);bars($("bh"),RH,RH.map((_,i)=>String(i).padStart(2,"0")),3);
+ q5.classList.add("done");setTimeout(()=>{const r=$("res4").getBoundingClientRect();if(r.top>innerHeight*.55)q5.scrollTo({top:q5.scrollTop+r.top-innerHeight*.18,behavior:"smooth"})},120)}
+function resetQ(){q5.classList.remove("done");q5.scrollTop=0;document.querySelectorAll(".a4").forEach(b=>{b.classList.remove("win","pick");b.removeAttribute("aria-disabled")})}
+$("again").addEventListener("click",resetQ);
+// ¿la rueda/el dedo debe desplazar la pregunta en lugar de cambiar de apartado?
+function inQ5(t,d){if(!document.body.classList.contains("s4")||!q5.contains(t))return false;return d>0?q5.scrollTop+q5.clientHeight<q5.scrollHeight-2:q5.scrollTop>1}
+let s4p=-1;
+function s4Frame(p){if(Math.abs(p-s4p)<.0005)return;s4p=p;const e=ease(p);
+ pin4.classList.toggle("vis",p>0);pin4.style.clipPath="inset("+((1-e)*100).toFixed(2)+"% 0 0 0)";
+ const c=ease(clamp((p-.45)/.55,0,1));q5.style.opacity=c.toFixed(3);q5.style.transform="translateY("+((1-c)*18).toFixed(1)+"px)";
+ document.body.classList.toggle("s4",p>.6);pin4.setAttribute("aria-hidden",p>.6?"false":"true");
+ if(p<.02&&q5.classList.contains("done"))resetQ()}
 // la transición avanza solo mientras haces scroll: si paras, se queda en ese paso
 // carrusel ↔ reloj: un solo scroll hace la transición entera.
 // reloj ↔ discos: avanza paso a paso mientras haces scroll.
 let scrub=false,lockG=false,lastW=0,jumpT=0;
 function jump(t){scrub=false;rTarget=t;lockG=true;jumpT=performance.now()}
 const drag=dy=>{if(sel>=0||dragging||!dy)return;const now=performance.now();lastW=now;if(lockG)return;stopMusic();
- if(dy>0){if(rTarget<1){jump(1);return}scrub=true;rTarget=clamp(rTarget+dy*1.2,1,2)}
- else{if(rTarget<=1){if(rTarget>0)jump(0);return}const nt=rTarget+dy*1.2;scrub=true;
+ if(dy>0){if(rTarget<1){jump(1);return}if(rTarget>=2){if(rTarget<3&&PP>1.9)jump(3);return}scrub=true;const nt=rTarget+dy*1.2;if(nt>=2){rTarget=2;lockG=true;jumpT=now}else rTarget=nt}
+ else{if(rTarget>2){jump(2);return}if(rTarget<=1){if(rTarget>0)jump(0);return}const nt=rTarget+dy*1.2;scrub=true;
   if(nt<=1){rTarget=1;lockG=true;jumpT=now}else rTarget=nt}};
-addEventListener("wheel",e=>{let d=e.deltaY;if(e.deltaMode===1)d*=33;drag(clamp(d,-120,120)/(innerHeight*2.4))},{passive:true});
-const STOPS=[0,1,1.5,2];
+addEventListener("wheel",e=>{let d=e.deltaY;if(inQ5(e.target,d))return;if(e.deltaMode===1)d*=33;drag(clamp(d,-120,120)/(innerHeight*2.4))},{passive:true});
+const STOPS=[0,1,1.5,2,3];
 addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="PageDown"){const s=STOPS.find(v=>v>rTarget+.01);if(s!=null)goS(s+1)}if(e.key==="ArrowUp"||e.key==="PageUp"){const s=[...STOPS].reverse().find(v=>v<rTarget-.01);if(s!=null)goS(s+1)}});
 let ty=null;addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});
-addEventListener("touchmove",e=>{if(ty==null)return;const y=e.touches[0].clientY;drag((ty-y)/(innerHeight*1.5));ty=y},{passive:true});
+addEventListener("touchmove",e=>{if(ty==null)return;const y=e.touches[0].clientY;if(inQ5(e.target,ty-y)){ty=y;return}drag((ty-y)/(innerHeight*1.5));ty=y},{passive:true});
 addEventListener("touchend",()=>{ty=null;lastW=0});
-$("go2").addEventListener("click",()=>goS(2));$("n1").addEventListener("click",()=>goS(1));$("n2").addEventListener("click",()=>goS(2));$("n3").addEventListener("click",()=>goS(3));$("n4").addEventListener("click",()=>goS(2.5));document.querySelectorAll(".nav3 button").forEach(b=>b.addEventListener("click",()=>goS(+b.dataset.g)));
+$("go2").addEventListener("click",()=>goS(2));$("n1").addEventListener("click",()=>goS(1));$("n2").addEventListener("click",()=>goS(2));$("n3").addEventListener("click",()=>goS(3));$("n5").addEventListener("click",()=>goS(4));$("n4").addEventListener("click",()=>goS(2.5));document.querySelectorAll(".nav3 button").forEach(b=>b.addEventListener("click",()=>goS(+b.dataset.g)));
 addEventListener("resize",rLay);rLay();requestAnimationFrame(rFrame);
 layout();requestAnimationFrame(frame);
 window.__A={go:goS,rh:i=>{rH=i},open:openSong,close:closeSong,view:VIEW,hover:i=>{hover=i},ins:j=>insert(j)};
