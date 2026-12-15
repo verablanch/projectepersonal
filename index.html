@@ -133,11 +133,20 @@ body.s3 .cdw .cd3{pointer-events:auto;cursor:grab;touch-action:none}
 .nav3{position:absolute;top:1.5rem;right:clamp(1.2rem,3vw,2.5rem);display:flex;gap:1.6rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
 .nav3 button{background:none;border:0;color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit;opacity:.4;cursor:pointer;padding:.3rem 0}
 .nav3 button.on{opacity:1}
-.tip3{position:absolute;left:0;top:0;z-index:35;line-height:1.35;background:#E8F9A2;color:#5F0032;font-size:13px;font-weight:500;padding:.55rem .8rem;border-radius:4px;white-space:normal;width:max-content;box-shadow:0 6px 16px rgba(60,20,50,.18),0 0 0 1px rgba(95,0,50,.08)}
+.tip3{position:absolute;left:0;top:0;z-index:85;line-height:1.35;background:#E8F9A2;color:#5F0032;font-size:13px;font-weight:500;padding:.55rem .8rem;border-radius:4px;white-space:normal;width:max-content;box-shadow:0 6px 16px rgba(60,20,50,.18),0 0 0 1px rgba(95,0,50,.08)}
 .tip3::before{content:"";position:absolute;left:-5px;top:50%;width:11px;height:11px;background:inherit;transform:translateY(-50%) rotate(45deg)}
 .tip3.below::before{left:50%;top:-5px;transform:translateX(-50%) rotate(45deg)}
 .tip3 a{display:none;margin-top:.3rem;color:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .tip3.on a{display:block}
+.tip3.day{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;padding:.9rem 1.1rem}
+.tip3 .dn{display:none;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1;letter-spacing:-.03em;font-weight:500}
+.tip3.day .dn{display:block}
+.tip3 #dd{display:none;margin:.35rem 0 0;font-size:14px;font-weight:400;line-height:1.45}
+.tip3.day #dd{display:block}
+.tip3.day #tipt{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.tip3.below.day{grid-template-columns:1fr;gap:.45rem}
+.tip3.below .dn{font-size:1.4rem}
+.tip3.below #dd{font-size:13px}
 .cap3,.ej3{position:absolute;bottom:clamp(1rem,3vh,2rem);font-size:14px;padding:.7rem 1rem;border:1px solid rgba(95,0,50,.16);border-radius:6px;background:rgba(255,255,255,.45);color:var(--ink);margin:0}
 .cap3{left:clamp(1rem,3vw,2.5rem);max-width:min(26rem,44vw)}
 .ej3{right:clamp(1rem,3vw,2.5rem);font:inherit;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -149,13 +158,7 @@ body.s3 .cdw .cd3{pointer-events:auto;cursor:grab;touch-action:none}
 .q4{position:absolute;left:clamp(1.2rem,4vw,3.2rem);top:calc(clamp(1.4rem,5vh,3rem) + clamp(4.6rem,8vw,7.4rem));max-width:min(24rem,80vw);margin:0;font-size:clamp(15px,1.3vw,18px);line-height:1.4;color:var(--ink)}
 .q4 span{display:block;margin-top:.6rem;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:#5F0032}
 .dl3{position:absolute;left:0;top:0;width:120px;text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#5F0032;opacity:0;pointer-events:none}
-.day3{position:absolute;left:clamp(1.2rem,4vw,3.2rem);top:clamp(10rem,25vh,14rem);width:min(30rem,calc(50vw - 14rem));display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;opacity:0;transition:opacity .3s}
-.day3 .dn{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1;letter-spacing:-.03em;font-weight:500;color:#5F0032;min-width:6.2ch}
-.day3 small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#5F0032;opacity:.75;margin-bottom:.35rem}
-.day3 small:empty{display:none}
-.day3 p{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
-body.s3done .day3{opacity:1;transition:opacity .6s}
-@media (max-width:900px){.day3{top:auto;bottom:4.4rem;pointer-events:none;left:1rem;right:1rem;width:auto;grid-template-columns:1fr;gap:.4rem;background:rgba(255,255,255,.6);padding:.8rem 1rem;border-radius:6px}.day3 p{font-size:13px}}
+body.s3done @media (max-width:900px){}
 body.s3mid .pin3 .t4,body.s3mid .pin3 .q4,body.s3mid .nav3{opacity:1;transition:opacity .6s}
 body.s3done .pin3 .t3,body.s3done .nav3,body.s3done .tip3,body.s3done .cap3,body.s3done .ej3,body.s3done .pl3{opacity:1;transition:opacity .6s}
 @media (max-width:700px){.cap3{display:none}}
@@ -192,10 +195,9 @@ body.s3done .pin3 .t3,body.s3done .nav3,body.s3done .tip3,body.s3done .cap3,body
   <h2 class="t3">Siete<br>discos</h2>
   <h2 class="t4">Mi semana<br>y la música</h2>
   <p class="q4">¿Qué escucho cada día de la semana según lo que hago?<span>Scrollea para saberlo ↓</span></p>
-  <div class="day3" id="day3" aria-live="polite"><div class="dn" id="dn">¿Qué día es?</div><div class="dt"><small id="ds"></small><p id="dd">Pon un disco, o pasa el ratón por encima, para saber qué día de la semana suena.</p></div></div>
   <nav class="nav3"><button type="button" data-g="1">Álbumes</button><button type="button" data-g="2">Horas</button><button type="button" data-g="2.5">Semana</button><button type="button" data-g="3" class="on">Discos</button></nav>
   <div class="st3" id="st3"><div class="drv" id="drv"><svg viewBox="0 0 300 330" aria-hidden="true"><defs><linearGradient id="g3m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcdee0"/><stop offset=".55" stop-color="#b4b7ba"/><stop offset="1" stop-color="#909497"/></linearGradient><linearGradient id="g3t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19191b"/><stop offset=".5" stop-color="#2d2d30"/><stop offset="1" stop-color="#19191b"/></linearGradient><radialGradient id="g3r" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#252528"/><stop offset="1" stop-color="#141416"/></radialGradient><linearGradient id="g3f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eee8da"/><stop offset="1" stop-color="#bdb5a4"/></linearGradient></defs><rect x="18" y="40" width="264" height="270" fill="url(#g3t)" stroke="#3c3c40" stroke-width="2"/><circle cx="150" cy="185" r="122" fill="url(#g3r)" stroke="#3a3a3e" stroke-width="2"/><circle cx="150" cy="185" r="106" fill="none" stroke="#2f2f33" stroke-width="1.5"/><path d="M112 40 V188 A38 38 0 0 0 188 188 V40 Z" fill="#050505"/><rect x="56" y="270" width="42" height="12" rx="6" fill="#0b0b0c"/><rect x="202" y="270" width="42" height="12" rx="6" fill="#0b0b0c"/><rect x="140" y="292" width="20" height="8" rx="2" fill="#101011"/><rect x="6" y="306" width="288" height="18" rx="2" fill="url(#g3f)"/><rect x="0" y="0" width="300" height="44" fill="url(#g3m)"/><rect x="0" y="40" width="300" height="5" fill="#6c7073"/><rect x="-2" y="38" width="12" height="16" fill="#c9ccce"/><rect x="290" y="38" width="12" height="16" fill="#c9ccce"/><circle cx="22" cy="21" r="7" fill="#a0a4a7" stroke="#6f7376" stroke-width="1.5"/><circle cx="278" cy="21" r="7" fill="#a0a4a7" stroke="#6f7376" stroke-width="1.5"/></svg></div></div>
-  <div class="tip3" id="tip3"><span id="tipt">Mete un disco para empezar.</span><a id="tipa" href="#" target="_blank" rel="noopener">Abrir en Spotify ↗</a></div>
+  <div class="tip3" id="tip3" aria-live="polite"><div class="dn" id="dn"></div><div class="dt"><span id="tipt">Mete un disco para empezar.</span><p id="dd"></p><a id="tipa" href="#" target="_blank" rel="noopener">Abrir en Spotify ↗</a></div></div>
   <div class="pl3" id="pl3"></div>
   <p class="cap3">Arrastra un disco hasta la bandeja, o púlsalo, para escucharlo.</p>
   <button class="ej3" id="ej3" type="button">Volver al reloj ↑</button>
@@ -517,14 +519,18 @@ const D3=PICK.map((ti,j)=>{const o=rcs.find(q=>q.ti===ti);o.s3=j;const src=cov(o
  st3.appendChild(jc);st3.appendChild(cd);st3.appendChild(dl);
  return {o,j,dl,jc,ld:jc.querySelector(".ld3"),dk:jc.querySelector(".dk"),cd,hit,px:PILE[j][0],py:PILE[j][1],pr:PILE[j][2],ax:0,ay:0,ar:0,as:0,z:j}});
 let s3Was=0,ins=-1,dragging=null,hov3=-1,zTop=10;
-function g3(){const w=innerWidth,h=innerHeight,nw=w<700,D=nw?Math.min(w*.3,h*.2):Math.min(w*.19,h*.26),DW=D*1.32,DH=DW*1.1,top=-h/2+h*(nw?.15:.04),S=Math.min(w*.1,h*.2);
- return {w,h,D,DW,DH,top,S,gap:S*1.28,py:h*(nw?.2:.22),rc:{x:0,y:top+DH*185/330,d:DW*244/300}}}
-function dayUpd(){const j=ins>=0?ins:hov3,b=$("day3");b.classList.toggle("on",j>=0);
- if(j>=0){$("dn").textContent=DAYS[j][0];$("ds").textContent=D3[j].o.ti+" · "+D3[j].o.ar;$("dd").textContent=DAYS[j][1]}
- else{$("dn").textContent="¿Qué día es?";$("ds").textContent="";$("dd").textContent="Pon un disco, o pasa el ratón por encima, para saber qué día de la semana suena."}}
+let tipK="",tipV=0;
+function tipH(w){if(tipK===w)return tipV;const c=tip3.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));c.className="tip3 below day on";c.style.cssText="visibility:hidden;left:0;top:0;transform:none;max-width:"+(w-32)+"px";
+ let L=0;DAYS.forEach(d=>{if(d[1].length>DAYS[L][1].length)L=DAYS.indexOf(d)});c.querySelector(".dn").textContent=DAYS[L][0];c.querySelector("p").textContent=DAYS[L][1];c.querySelector("span").textContent="Sonando · Quién Dijo Que Este Mundo Estaba Tan Mal — Rojuu";
+ tip3.parentNode.appendChild(c);tipV=c.offsetHeight;c.remove();tipK=w;return tipV}
+function g3(){const w=innerWidth,h=innerHeight,nw=w<700,D=nw?Math.min(w*.28,h*.16):Math.min(w*.19,h*.26),DW=D*1.32,DH=DW*1.1,top=-h/2+h*(nw?.15:.04),S=Math.min(w*.1,h*.2);
+ let py=h*(nw?.2:.22);if(nw){const tb=top+DH+12+tipH(w)+14;py=Math.max(py,Math.min(tb+.95*D,h/2-74-.95*D))}
+ return {w,h,D,DW,DH,top,S,gap:S*1.28,py,rc:{x:0,y:top+DH*185/330,d:DW*244/300}}}
+function dayUpd(){const on=ins>=0,j=on?ins:hov3;tip3.classList.toggle("day",j>=0);
+ if(j>=0){const o=D3[j].o;$("dn").textContent=DAYS[j][0];$("tipt").textContent=(on?"Sonando · ":"")+o.ti+" — "+o.ar;$("dd").textContent=DAYS[j][1]}
+ else{$("dn").textContent="";$("dd").textContent="";$("tipt").textContent="Mete un disco para empezar."}}
 function tipSet(){dayUpd();const on=ins>=0;tip3.classList.toggle("on",on);$("pl3").classList.toggle("on",on);
- if(on){const o=D3[ins].o;$("tipt").textContent="Sonando · "+o.ti+" — "+o.ar;$("tipa").href="https://open.spotify.com/track/"+o.id}
- else $("tipt").textContent="Mete un disco para empezar.";
+ if(on)$("tipa").href="https://open.spotify.com/track/"+D3[ins].o.id;
  $("ej3").textContent=on?"Expulsar disco":"Volver al reloj ↑"}
 function insert(j){ins=j;tipSet();playId(D3[j].o.id)}
 function eject(){if(ins<0)return;ins=-1;tipSet();try{if(ctrl&&ctrl.pause)ctrl.pause()}catch(e){}}
@@ -555,7 +561,7 @@ function s3Frame(sps,dt){
  const dq=ease(clamp((sps-.55)/.4,0,1)),dy=lerp(-G.h/2-G.DH-30,G.top,dq);
  drv.style.width=G.DW+"px";drv.style.height=G.DH+"px";drv.style.opacity=dq>0?1:0;
  drv.style.transform="translate("+(-G.DW/2).toFixed(1)+"px,"+dy.toFixed(1)+"px)";
- tip3.style.maxWidth=(G.w<700?G.w-32:Math.min(320,G.w/2-G.DW/2-40))+"px";
+ tip3.style.maxWidth=(G.w<700?G.w-32:Math.min(400,G.w/2-G.DW/2-40))+"px";
  if(G.w<700){tip3.classList.add("below");tip3.style.left=(G.w/2-tip3.offsetWidth/2)+"px";tip3.style.top=(G.h/2+G.top+G.DH+12)+"px"}
  else{tip3.classList.remove("below");tip3.style.left=(G.w/2+G.DW/2+16)+"px";tip3.style.top=(G.h/2+G.top+G.DH*.52-tip3.offsetHeight/2)+"px"}
  const kk=1-Math.exp(-dt*9);
@@ -602,7 +608,7 @@ addEventListener("touchend",()=>{ty=null;lastW=0});
 $("go2").addEventListener("click",()=>goS(2));$("n1").addEventListener("click",()=>goS(1));$("n2").addEventListener("click",()=>goS(2));$("n3").addEventListener("click",()=>goS(3));$("n4").addEventListener("click",()=>goS(2.5));document.querySelectorAll(".nav3 button").forEach(b=>b.addEventListener("click",()=>goS(+b.dataset.g)));
 addEventListener("resize",rLay);rLay();requestAnimationFrame(rFrame);
 layout();requestAnimationFrame(frame);
-window.__A={go:goS,rh:i=>{rH=i},open:openSong,close:closeSong,view:VIEW,hover:i=>{hover=i}};
+window.__A={go:goS,rh:i=>{rH=i},open:openSong,close:closeSong,view:VIEW,hover:i=>{hover=i},ins:j=>insert(j)};
 })();
 </script>
 </body>
