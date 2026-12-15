@@ -252,12 +252,40 @@ body.s5 .fin5{pointer-events:auto}
 .shn5{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 6%,rgba(255,255,255,.13) 11%,transparent 17% 50%,rgba(255,255,255,.1) 61%,transparent 67%);-webkit-mask:radial-gradient(circle,transparent 0 18%,#000 18.5%);mask:radial-gradient(circle,transparent 0 18%,#000 18.5%)}
 .bk5{position:absolute;right:clamp(1.2rem,4vw,3.2rem);bottom:1.2rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 @media (max-width:760px){.fin5{grid-template-columns:1fr;justify-items:center;align-content:center;gap:1.6rem;overflow-y:auto}.fin5>div:first-child{order:2;max-width:26rem;width:100%}.vg5{--S:min(60vw,36vh);width:calc(var(--S)*1.42)}.vin5.out{transform:translateX(calc(var(--S)*.42))}.t5{font-size:2.2rem}.n5{gap:1.2rem}.bk5{display:none}}
+
+/* ===== primer scroll: explicación de qué estás viendo ===== */
+.intro1{position:absolute;left:clamp(1rem,3vw,2.5rem);top:clamp(3.6rem,9vh,5.6rem);max-width:min(25rem,calc(100vw - 2rem));color:var(--ink);pointer-events:none;z-index:5;transition:opacity .4s}
+.intro1 .ey1{margin:0 0 .7rem;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;opacity:.75}
+.intro1 h1{margin:0;font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;letter-spacing:-.035em;font-weight:500}
+.intro1 .d1{margin:1rem 0 0;font-size:15px;line-height:1.45}
+.map1{position:absolute;left:clamp(1rem,3vw,2.5rem);bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));width:18rem;color:var(--ink);pointer-events:none;z-index:5;transition:opacity .4s}
+.map1 p{margin:0 0 .4rem;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;opacity:.75}
+.map1 ol{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.5}
+.map1 ol li{display:flex;gap:.7rem;padding:.28rem 0;border-top:1px solid rgba(95,0,50,.14);opacity:.6}
+.map1 ol li:first-child{opacity:1}
+.map1 ol b{font-weight:500;min-width:1.4rem;color:#5F0032}
+.pin.open .intro1,body.s2 .intro1,.pin.open .map1,body.s2 .map1{opacity:0}
+@media (max-width:700px),(max-height:620px){.map1{display:none}.intro1 .d1{font-size:14px}}
 </style>
 </head>
 <body>
 <main class="pin" id="pin">
   <div class="scene" id="scene"><div class="rack" id="rack"></div></div>
   <div class="top">My Daily Frequencies</div>
+  <div class="intro1" id="intro1">
+    <p class="ey1">Mi colección de CDs</p>
+    <h1>¿Qué es lo que más escucho?</h1>
+    <p class="d1">Cada CD es una de las 24 canciones que más he escuchado en Spotify este último año, de octubre de 2025 a octubre de 2026. Pasa el ratón por encima para verlas y pulsa una para escucharla.</p>
+  </div>
+  <div class="map1">
+    <p>Lo que vas a ver</p>
+    <ol>
+      <li><b>01</b>Mis canciones más escuchadas · estás aquí</li>
+      <li><b>02</b>A qué hora del día suena cada una</li>
+      <li><b>03</b>Qué escucho cada día de la semana</li>
+      <li><b>04</b>Mi artista más escuchado</li>
+    </ol>
+  </div>
   <div class="hint">Pasa el ratón por encima<br>Pulsa un álbum para escucharlo</div>
   <button class="s1hint" id="go2" type="button">Tus horas<span>↓</span></button>
   <aside class="panel" id="panel" aria-live="polite">
