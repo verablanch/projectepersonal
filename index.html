@@ -217,6 +217,7 @@ body.s4 .pin4{pointer-events:auto}
 .hl li b{font-weight:500;text-align:right}
 .bk4{position:absolute;right:clamp(1.2rem,4vw,3.2rem);bottom:1.2rem;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 @media (max-width:900px){.q5.done .res4{grid-template-columns:1fr}.art4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pin4.ans .bk4{display:none}
 @media (max-width:600px){.pin4 .top4{display:none}}
 @media (max-width:560px){.art4{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{gap:1rem}.bk4{display:none}}
 </style>
@@ -699,8 +700,8 @@ function answer(k){if(q5.classList.contains("done"))return;const a=ART[k],ok=a[0
  $("vs").textContent=ok?"Has acertado: es, con diferencia, el artista que más he escuchado este año. El segundo, bosco herrero, se queda en 3.999 minutos.":
   "Has elegido a "+a[0]+": "+fmt(a[2])+" minutos, el n.º "+a[4]+" de mi año. Rojuu le saca "+fmt(4698-a[2])+" minutos.";
  bars($("bw"),RW,RWL,1);bars($("bh"),RH,RH.map((_,i)=>String(i).padStart(2,"0")),3);
- q5.classList.add("done");setTimeout(()=>{const r=$("res4").getBoundingClientRect();if(r.top>innerHeight*.55)q5.scrollTo({top:q5.scrollTop+r.top-innerHeight*.18,behavior:"smooth"})},120)}
-function resetQ(){q5.classList.remove("done");q5.scrollTop=0;document.querySelectorAll(".a4").forEach(b=>{b.classList.remove("win","pick");b.removeAttribute("aria-disabled")})}
+ q5.classList.add("done");pin4.classList.add("ans");setTimeout(()=>{const r=$("res4").getBoundingClientRect();if(r.top>innerHeight*.55)q5.scrollTo({top:q5.scrollTop+r.top-innerHeight*.18,behavior:"smooth"})},120)}
+function resetQ(){q5.classList.remove("done");pin4.classList.remove("ans");q5.scrollTop=0;document.querySelectorAll(".a4").forEach(b=>{b.classList.remove("win","pick");b.removeAttribute("aria-disabled")})}
 $("again").addEventListener("click",resetQ);
 // ¿la rueda/el dedo debe desplazar la pregunta en lugar de cambiar de apartado?
 function inQ5(t,d){if(!document.body.classList.contains("s4")||!q5.contains(t))return false;return d>0?q5.scrollTop+q5.clientHeight<q5.scrollHeight-2:q5.scrollTop>1}
