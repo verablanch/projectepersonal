@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Daily Frequencies — álbumes</title>
+<title>My Daily Frequencies</title>
 <meta name="claude:search" content="Web personal My Daily Frequencies en tres scrolls: una fila de cajas de CD en 3D con las 24 canciones más escuchadas, que al hacer scroll se colocan en un reloj de 24 horas, y una parte final con siete cajas que se abren y dejan caer los CD bajo una bandeja de CD. Al pulsar un disco se abre o se mete en la bandeja para escucharlo en Spotify.">
 <style>
 :root{--bg:#EFEFEF;--ink:#5F0032;--rose:#EAA2E5;--lime:#E8F9A2;font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -276,6 +276,9 @@ body.i0 .intro0{visibility:visible;transform:none;transition:transform 1s cubic-
 .intro0 .cd0{position:absolute;right:-12vw;top:50%;width:min(70vh,44vw);aspect-ratio:1;margin-top:calc(min(70vh,44vw)/-2);border-radius:50%;background:url(img/portadas/01.jpg) center/cover;box-shadow:0 30px 70px rgba(60,20,50,.28);-webkit-mask:radial-gradient(circle,transparent 0 6.5%,#000 7%);mask:radial-gradient(circle,transparent 0 6.5%,#000 7%);animation:spin 14s linear infinite}
 .intro0 .cd0::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75) 0 15%,rgba(255,255,255,.2) 15.4% 16.5%,transparent 17%),conic-gradient(from 0deg,rgba(255,255,255,.28),rgba(234,162,229,.16) 12%,transparent 25%,rgba(232,249,162,.2) 40%,transparent 55%,rgba(255,255,255,.24) 70%,transparent 85%,rgba(255,255,255,.28))}
 .intro0 .go0{position:absolute;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.4rem;background:none;border:0;padding:.4rem;color:var(--ink);font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;cursor:pointer}
+.intro0 .lng0{position:absolute;right:clamp(1rem,3vw,2.5rem);top:calc(.75rem + env(safe-area-inset-top,0px));z-index:3;display:flex;gap:.9rem}
+.lng0 button{background:none;border:0;padding:.35rem 0;color:var(--ink);font:inherit;font-size:11px;letter-spacing:.08em;font-weight:500;opacity:.4;cursor:pointer}
+.lng0 button.on{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .intro0 .go0 span{font-size:18px;animation:bob 1.4s ease-in-out infinite}
 @media (max-width:700px){.intro0{justify-content:flex-start;padding-top:22vh}.intro0 .cd0{right:-26vw;top:auto;bottom:5.5rem;margin:0;width:min(72vw,34vh)}}
 .pin2 .ttl2{position:absolute;left:clamp(1rem,3vw,2.5rem);top:clamp(3.6rem,9vh,5.6rem);max-width:min(19rem,calc(50vw - min(37vh,38vw) - 3rem));color:var(--ink);pointer-events:none}
@@ -287,112 +290,130 @@ body.i0 .intro0{visibility:visible;transform:none;transition:transform 1s cubic-
 </style>
 </head>
 <body class="i0">
-<section class="intro0" id="intro0" aria-label="Inicio">
+<section class="intro0" id="intro0" aria-label="Inicio" data-a="home">
   <div class="top0">My Daily Frequencies</div>
+  <div class="lng0" role="group" aria-label="Idioma" data-a="lng"><button type="button" data-l="es">ES</button><button type="button" data-l="ca">CA</button><button type="button" data-l="en">EN</button></div>
   <div class="cd0" aria-hidden="true"></div>
   <div class="tx0">
-    <h1>¿Qué es lo que más escucho?</h1>
-    <p class="sub0">Un año de mi Spotify, de octubre de 2025 a octubre de 2026, convertido en discos.</p>
+    <h1 data-i="i0h">¿Qué es lo que más escucho?</h1>
+    <p data-i="i0s" class="sub0">Un año de mi Spotify, de octubre de 2025 a octubre de 2026, convertido en discos.</p>
   </div>
-  <button class="go0" id="go0" type="button">Scrollea para saberlo<span>↓</span></button>
+  <button data-h="i0g" class="go0" id="go0" type="button">Scrollea para saberlo<span>↓</span></button>
 </section>
 <main class="pin" id="pin">
   <div class="scene" id="scene"><div class="rack" id="rack"></div></div>
   <div class="top">My Daily Frequencies</div>
-  <nav class="nav1" aria-label="Apartados"><button type="button" data-g="1" class="on">Álbumes</button><button type="button" data-g="2">Horas</button><button type="button" data-g="2.5">Semana</button><button type="button" data-g="3">Discos</button><button type="button" data-g="4">Artista</button></nav>
+  <nav class="nav1" aria-label="Apartados" data-a="navA"><button type="button" data-g="1" class="on" data-i="nav1">Álbumes</button><button type="button" data-g="2" data-i="nav2">Horas</button><button type="button" data-g="2.5" data-i="nav3">Semana</button><button type="button" data-g="3" data-i="nav4">Discos</button><button type="button" data-g="4" data-i="nav5">Artista</button></nav>
   <div class="intro1" id="intro1">
-    <p class="ey1">Mis canciones más escuchadas</p>
-    <h2>Mi colección de CDs</h2>
-    <p class="d1">Cada CD es una de las 24 canciones que más he escuchado en Spotify este último año, de octubre de 2025 a octubre de 2026. Pasa el ratón por encima para verlas y pulsa una para escucharla.</p>
+    <p data-i="c1e" class="ey1">Mis canciones más escuchadas</p>
+    <h2 data-i="c1h">Mi colección de CDs</h2>
+    <p data-i="c1d" class="d1">Cada CD es una de las 24 canciones que más he escuchado en Spotify este último año, de octubre de 2025 a octubre de 2026. Pasa el ratón por encima para verlas y pulsa una para escucharla.</p>
   </div>
-  <div class="hint">Pasa el ratón por encima<br>Pulsa un álbum para escucharlo</div>
-  <button class="s1hint" id="go2" type="button">Tus horas<span>↓</span></button>
+  <div data-h="c1hint" class="hint">Pasa el ratón por encima<br>Pulsa un álbum para escucharlo</div>
+  <button data-h="c1go" class="s1hint" id="go2" type="button">Tus horas<span>↓</span></button>
   <aside class="panel" id="panel" aria-live="polite">
-    <small>Canción</small>
+    <small data-i="song">Canción</small>
     <h2 id="t"></h2>
     <p id="a"></p>
     <p class="pl" id="pl"></p>
     <div id="sp"></div>
-    <a class="alt" id="alt" href="#" target="_blank" rel="noopener">Abrir en Spotify ↗</a>
-    <div><button class="back" id="back" type="button">← Volver a los álbumes</button></div>
+    <a data-i="open" class="alt" id="alt" href="#" target="_blank" rel="noopener">Abrir en Spotify ↗</a>
+    <div><button data-i="back1" class="back" id="back" type="button">← Volver a los álbumes</button></div>
   </aside>
 </main>
 <main class="pin2" id="pin2">
   <div class="top">My Daily Frequencies</div>
-  <div class="ttl2"><p class="ey2">Mis horas</p><h2>Mi día es un reloj</h2><p class="d2">Cada número es una hora del día y cada disco, la canción que más escucho a esa hora. En el centro, lo que suelo escuchar ahora mismo.</p></div>
-  <nav class="nav"><button type="button" id="n1">Álbumes</button><button type="button" id="n2" class="on">Horas</button><button type="button" id="n4">Semana</button><button type="button" id="n3">Discos</button><button type="button" id="n5">Artista</button></nav>
+  <div class="ttl2"><p class="ey2" data-i="c2e">Mis horas</p><h2 data-i="c2h">Mi día es un reloj</h2><p class="d2" data-i="c2d">Cada número es una hora del día y cada disco, la canción que más escucho a esa hora. En el centro, lo que suelo escuchar ahora mismo.</p></div>
+  <nav class="nav"><button type="button" id="n1" data-i="nav1">Álbumes</button><button type="button" id="n2" class="on" data-i="nav2">Horas</button><button type="button" id="n4" data-i="nav3">Semana</button><button type="button" id="n3" data-i="nav4">Discos</button><button type="button" id="n5" data-i="nav5">Artista</button></nav>
   <div class="ring" id="ring"></div>
   <div class="clk" id="clk"><div class="tm" id="tm">00:00</div><div class="rg" id="rg"></div><div class="sg" id="sg"></div><div class="sa" id="sa"></div><div class="sp2" id="sp2"></div></div>
   <div class="mini" id="mini"></div>
-  <div class="s2hint">Pasa el ratón por encima de una hora<br>Pulsa para escucharla · Baja para ver los discos</div>
+  <div data-h="c2hint" class="s2hint">Pasa el ratón por encima de una hora<br>Pulsa para escucharla · Baja para ver los discos</div>
 </main>
 <main class="pin3" id="pin3">
   <div class="bk3" id="bk3"></div>
-  <h2 class="t3">Siete<br>discos</h2>
-  <h2 class="t4">Mi semana<br>y la música</h2>
-  <p class="q4">¿Qué escucho cada día de la semana según lo que hago?<span>Scrollea para saberlo ↓</span></p>
-  <nav class="nav3"><button type="button" data-g="1">Álbumes</button><button type="button" data-g="2">Horas</button><button type="button" data-g="2.5">Semana</button><button type="button" data-g="3" class="on">Discos</button><button type="button" data-g="4">Artista</button></nav>
+  <h2 data-h="c3t" class="t3">Siete<br>discos</h2>
+  <h2 data-h="c4t" class="t4">Mi semana<br>y la música</h2>
+  <p data-h="c4q" class="q4">¿Qué escucho cada día de la semana según lo que hago?<span>Scrollea para saberlo ↓</span></p>
+  <nav class="nav3"><button type="button" data-g="1" data-i="nav1">Álbumes</button><button type="button" data-g="2" data-i="nav2">Horas</button><button type="button" data-g="2.5" data-i="nav3">Semana</button><button type="button" data-g="3" class="on" data-i="nav4">Discos</button><button type="button" data-g="4" data-i="nav5">Artista</button></nav>
   <div class="st3" id="st3"><div class="drv" id="drv"><svg viewBox="0 0 300 330" aria-hidden="true"><defs><linearGradient id="g3m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcdee0"/><stop offset=".55" stop-color="#b4b7ba"/><stop offset="1" stop-color="#909497"/></linearGradient><linearGradient id="g3t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19191b"/><stop offset=".5" stop-color="#2d2d30"/><stop offset="1" stop-color="#19191b"/></linearGradient><radialGradient id="g3r" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#252528"/><stop offset="1" stop-color="#141416"/></radialGradient><linearGradient id="g3f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eee8da"/><stop offset="1" stop-color="#bdb5a4"/></linearGradient></defs><rect x="18" y="40" width="264" height="270" fill="url(#g3t)" stroke="#3c3c40" stroke-width="2"/><circle cx="150" cy="185" r="122" fill="url(#g3r)" stroke="#3a3a3e" stroke-width="2"/><circle cx="150" cy="185" r="106" fill="none" stroke="#2f2f33" stroke-width="1.5"/><path d="M112 40 V188 A38 38 0 0 0 188 188 V40 Z" fill="#050505"/><rect x="56" y="270" width="42" height="12" rx="6" fill="#0b0b0c"/><rect x="202" y="270" width="42" height="12" rx="6" fill="#0b0b0c"/><rect x="140" y="292" width="20" height="8" rx="2" fill="#101011"/><rect x="6" y="306" width="288" height="18" rx="2" fill="url(#g3f)"/><rect x="0" y="0" width="300" height="44" fill="url(#g3m)"/><rect x="0" y="40" width="300" height="5" fill="#6c7073"/><rect x="-2" y="38" width="12" height="16" fill="#c9ccce"/><rect x="290" y="38" width="12" height="16" fill="#c9ccce"/><circle cx="22" cy="21" r="7" fill="#a0a4a7" stroke="#6f7376" stroke-width="1.5"/><circle cx="278" cy="21" r="7" fill="#a0a4a7" stroke="#6f7376" stroke-width="1.5"/></svg></div></div>
-  <div class="tip3" id="tip3" aria-live="polite"><div class="dn" id="dn"></div><div class="dt"><span id="tipt">Mete un disco para empezar.</span><p id="dd"></p><a id="tipa" href="#" target="_blank" rel="noopener">Abrir en Spotify ↗</a></div></div>
+  <div class="tip3" id="tip3" aria-live="polite"><div class="dn" id="dn"></div><div class="dt"><span data-i="tip0" id="tipt">Mete un disco para empezar.</span><p id="dd"></p><a data-i="open" id="tipa" href="#" target="_blank" rel="noopener">Abrir en Spotify ↗</a></div></div>
   <div class="pl3" id="pl3"></div>
-  <p class="cap3">Arrastra un disco hasta la bandeja, o púlsalo, para escucharlo.</p>
-  <button class="ej3" id="ej3" type="button">Volver al reloj ↑</button>
+  <p data-i="cap3" class="cap3">Arrastra un disco hasta la bandeja, o púlsalo, para escucharlo.</p>
+  <button data-i="back3" class="ej3" id="ej3" type="button">Volver al reloj ↑</button>
 </main>
-<main class="pin4" id="pin4" aria-label="¿Cuál es mi artista más escuchado?">
+<main class="pin4" id="pin4" aria-label="¿Cuál es mi artista más escuchado?" data-a="qA">
   <div class="top4">My Daily Frequencies</div>
-  <nav class="nav3"><button type="button" data-g="1">Álbumes</button><button type="button" data-g="2">Horas</button><button type="button" data-g="2.5">Semana</button><button type="button" data-g="3">Discos</button><button type="button" data-g="4" class="on">Artista</button></nav>
+  <nav class="nav3"><button type="button" data-g="1" data-i="nav1">Álbumes</button><button type="button" data-g="2" data-i="nav2">Horas</button><button type="button" data-g="2.5" data-i="nav3">Semana</button><button type="button" data-g="3" data-i="nav4">Discos</button><button type="button" data-g="4" class="on" data-i="nav5">Artista</button></nav>
   <div class="q5" id="q5">
-    <p class="ey">Una última pregunta</p>
-    <h2 class="qt">¿Cuál crees que ha sido mi artista más escuchado?</h2>
-    <p class="qh">Son los artistas de los siete discos. Elige uno.</p>
+    <p data-i="qe" class="ey">Una última pregunta</p>
+    <h2 data-i="qh" class="qt">¿Cuál crees que ha sido mi artista más escuchado?</h2>
+    <p data-i="qi" class="qh">Son los artistas de los siete discos. Elige uno.</p>
     <div class="art4" id="art4"></div>
     <section class="res4" id="res4" aria-live="polite">
       <div>
         <p class="vd" id="vd"></p>
         <p class="vs" id="vs"></p>
         <div class="nums">
-          <div><b>4.698 min</b><span>escuchando a Rojuu: 78 horas y 18 minutos</span></div>
-          <div><b>1.879</b><span>reproducciones de 66 canciones suyas</span></div>
-          <div><b>275 días</b><span>de 363 con música le puse al menos una vez</span></div>
-          <div><b>9 %</b><span>de todo lo que escuché en el año, n.º 1 de 1.231 artistas</span></div>
+          <div><b data-i="n1b">4.698 min</b><span data-i="n1s">escuchando a Rojuu: 78 horas y 18 minutos</span></div>
+          <div><b data-i="n2b">1.879</b><span data-i="n2s">reproducciones de 66 canciones suyas</span></div>
+          <div><b data-i="n3b">275 días</b><span data-i="n3s">de 363 con música le puse al menos una vez</span></div>
+          <div><b data-i="n4b">9 %</b><span data-i="n4s">de todo lo que escuché en el año, n.º 1 de 1.231 artistas</span></div>
         </div>
-        <button class="again" id="again" type="button">Volver a intentarlo</button>
+        <button data-i="again" class="again" id="again" type="button">Volver a intentarlo</button>
       </div>
       <div>
-        <div class="ch4"><h3>Minutos por día de la semana</h3><div class="bars" id="bw"></div></div>
-        <div class="ch4"><h3>Minutos por hora del día</h3><div class="bars h24" id="bh"></div></div>
-        <div class="ch4"><h3>Datos</h3><ul class="hl">
-          <li><span>Su día de la semana</span><b>Jueves · 773 min</b></li>
-          <li><span>Su hora</span><b>De 16:00 a 17:00</b></li>
-          <li><span>Día récord</span><b>24 sept. 2026 · 3 h 3 min</b></li>
-          <li><span>Mejor mes</span><b>Septiembre 2026 · 987 min</b></li>
-          <li><span>Canción más escuchada</span><b>UN PASEO MÁS · 289 min</b></li>
+        <div class="ch4"><h3 data-i="ch1">Minutos por día de la semana</h3><div class="bars" id="bw"></div></div>
+        <div class="ch4"><h3 data-i="ch2">Minutos por hora del día</h3><div class="bars h24" id="bh"></div></div>
+        <div class="ch4"><h3 data-i="ch3">Datos</h3><ul class="hl">
+          <li><span data-i="h1s">Su día de la semana</span><b data-i="h1b">Jueves · 773 min</b></li>
+          <li><span data-i="h2s">Su hora</span><b data-i="h2b">De 16:00 a 17:00</b></li>
+          <li><span data-i="h3s">Día récord</span><b data-i="h3b">24 sept. 2026 · 3 h 3 min</b></li>
+          <li><span data-i="h4s">Mejor mes</span><b data-i="h4b">Septiembre 2026 · 987 min</b></li>
+          <li><span data-i="h5s">Canción más escuchada</span><b>UN PASEO MÁS · 289 min</b></li>
         </ul></div>
       </div>
     </section>
-    <p class="go5">Baja para escuchar su canción más escuchada<span>↓</span></p>
+    <p data-h="go5" class="go5">Baja para escuchar su canción más escuchada<span>↓</span></p>
   </div>
-  <div class="bk4">↑ Sube para volver a los discos</div>
-  <section class="fin5" id="fin5" aria-label="UN PASEO MÁS, de Rojuu">
+  <div data-i="bk4" class="bk4">↑ Sube para volver a los discos</div>
+  <section class="fin5" id="fin5" aria-label="UN PASEO MÁS, de Rojuu" data-a="f5A">
     <div>
-      <p class="ey">Para acabar</p>
+      <p data-i="f5e" class="ey">Para acabar</p>
       <h2 class="t5">UN PASEO MÁS</h2>
-      <p class="sub5">Rojuu. La canción que más he escuchado de mi artista más escuchado, y la segunda de todo mi año.</p>
-      <div class="n5"><div><b>289 min</b><span>escuchándola</span></div><div><b>84</b><span>reproducciones</span></div><div><b>58 días</b><span>desde el 12 feb.</span></div></div>
+      <p data-i="f5s" class="sub5">Rojuu. La canción que más he escuchado de mi artista más escuchado, y la segunda de todo mi año.</p>
+      <div class="n5"><div><b>289 min</b><span data-i="f5n1">escuchándola</span></div><div><b>84</b><span data-i="f5n2">reproducciones</span></div><div><b data-i="f5n3b">58 días</b><span data-i="f5n3">desde el 12 feb.</span></div></div>
       <div class="pl5" id="pl5"></div>
-      <p class="h5">Pulsa el vinilo para pararla o volver a ponerla.</p>
+      <p data-i="f5h" class="h5">Pulsa el vinilo para pararla o volver a ponerla.</p>
     </div>
     <div class="vg5">
-      <button class="vin5" id="vin5" type="button" aria-label="Reproducir o pausar UN PASEO MÁS"><span class="rec5" id="rec5"><i></i></span><span class="shn5"></span></button>
-      <div class="slv5" role="img" aria-label="Portada del disco de Rojuu"></div>
+      <button class="vin5" id="vin5" type="button" aria-label="Reproducir o pausar UN PASEO MÁS" data-a="f5v"><span class="rec5" id="rec5"><i></i></span><span class="shn5"></span></button>
+      <div class="slv5" role="img" aria-label="Portada del disco de Rojuu" data-a="f5c"></div>
     </div>
-    <div class="bk5">↑ Sube para volver a los datos</div>
+    <div data-i="bk5" class="bk5">↑ Sube para volver a los datos</div>
   </section>
 </main>
 
 <script>
 (()=>{
 "use strict";
+// ===== idioma: castellano, catalán o inglés según el dispositivo (o ?lang=es|ca|en) =====
+const LANGS={"es": {"title": "My Daily Frequencies", "home": "Inicio", "i0h": "¿Qué es lo que más escucho?", "i0s": "Un año de mi Spotify, de octubre de 2025 a octubre de 2026, convertido en discos.", "i0g": "Scrollea para saberlo<span>↓</span>", "lng": "Idioma", "navA": "Apartados", "nav1": "Álbumes", "nav2": "Horas", "nav3": "Semana", "nav4": "Discos", "nav5": "Artista", "c1e": "Mis canciones más escuchadas", "c1h": "Mi colección de CDs", "c1d": "Cada CD es una de las 24 canciones que más he escuchado en Spotify este último año, de octubre de 2025 a octubre de 2026. Pasa el ratón por encima para verlas y pulsa una para escucharla.", "c1hint": "Pasa el ratón por encima<br>Pulsa un álbum para escucharlo", "c1go": "Tus horas<span>↓</span>", "song": "Canción", "open": "Abrir en Spotify ↗", "back1": "← Volver a los álbumes", "c2e": "Mis horas", "c2h": "Mi día es un reloj", "c2d": "Cada número es una hora del día y cada disco, la canción que más escucho a esa hora. En el centro, lo que suelo escuchar ahora mismo.", "c2hint": "Pasa el ratón por encima de una hora<br>Pulsa para escucharla · Baja para ver los discos", "c3t": "Siete<br>discos", "c4t": "Mi semana<br>y la música", "c4q": "¿Qué escucho cada día de la semana según lo que hago?<span>Scrollea para saberlo ↓</span>", "tip0": "Mete un disco para empezar.", "cap3": "Arrastra un disco hasta la bandeja, o púlsalo, para escucharlo.", "back3": "Volver al reloj ↑", "eject": "Expulsar disco", "playing": "Sonando · ", "clkAt": "la escuchas sobre esta hora", "clkPl": " reproducciones a esta hora", "clkOn": " · sonando", "now": "ahora", "clkNow": "Sonando: ", "clkUs": "A esta hora sueles escuchar", "qA": "¿Cuál es mi artista más escuchado?", "qe": "Una última pregunta", "qh": "¿Cuál crees que ha sido mi artista más escuchado?", "qi": "Son los artistas de los siete discos. Elige uno.", "qn": "Elige un artista para seguir.", "disc1": " disco", "discN": " discos", "qwin": "El más escuchado", "qyou": "Tu respuesta", "qok": "¡Sí, es Rojuu!", "qko": "No, es Rojuu.", "qokd": "Has acertado: es, con diferencia, el artista que más he escuchado este año. El segundo, bosco herrero, se queda en 3.999 minutos.", "n1b": "4.698 min", "n1s": "escuchando a Rojuu: 78 horas y 18 minutos", "n2b": "1.879", "n2s": "reproducciones de 66 canciones suyas", "n3b": "275 días", "n3s": "de 363 con música le puse al menos una vez", "n4b": "9 %", "n4s": "de todo lo que escuché en el año, n.º 1 de 1.231 artistas", "again": "Volver a intentarlo", "ch1": "Minutos por día de la semana", "ch2": "Minutos por hora del día", "ch3": "Datos", "h1s": "Su día de la semana", "h1b": "Jueves · 773 min", "h2s": "Su hora", "h2b": "De 16:00 a 17:00", "h3s": "Día récord", "h3b": "24 sept. 2026 · 3 h 3 min", "h4s": "Mejor mes", "h4b": "Septiembre 2026 · 987 min", "h5s": "Canción más escuchada", "go5": "Baja para escuchar su canción más escuchada<span>↓</span>", "bk4": "↑ Sube para volver a los discos", "f5A": "UN PASEO MÁS, de Rojuu", "f5e": "Para acabar", "f5s": "Rojuu. La canción que más he escuchado de mi artista más escuchado, y la segunda de todo mi año.", "f5n1": "escuchándola", "f5n2": "reproducciones", "f5n3b": "58 días", "f5n3": "desde el 12 feb.", "f5h": "Pulsa el vinilo para pararla o volver a ponerla.", "f5v": "Reproducir o pausar UN PASEO MÁS", "f5c": "Portada del disco de Rojuu", "bk5": "↑ Sube para volver a los datos", "wd": ["L", "M", "X", "J", "V", "S", "D"]}, "ca": {"title": "My Daily Frequencies", "home": "Inici", "i0h": "Què és el que més escolto?", "i0s": "Un any del meu Spotify, d'octubre de 2025 a octubre de 2026, convertit en discos.", "i0g": "Fes scroll per saber-ho<span>↓</span>", "lng": "Idioma", "navA": "Apartats", "nav1": "Àlbums", "nav2": "Hores", "nav3": "Setmana", "nav4": "Discos", "nav5": "Artista", "c1e": "Les meves cançons més escoltades", "c1h": "La meva col·lecció de CD", "c1d": "Cada CD és una de les 24 cançons que més he escoltat a Spotify aquest últim any, d'octubre de 2025 a octubre de 2026. Passa-hi el ratolí per sobre per veure-les i clica'n una per escoltar-la.", "c1hint": "Passa-hi el ratolí per sobre<br>Clica un àlbum per escoltar-lo", "c1go": "Les hores<span>↓</span>", "song": "Cançó", "open": "Obre a Spotify ↗", "back1": "← Torna als àlbums", "c2e": "Les meves hores", "c2h": "El meu dia és un rellotge", "c2d": "Cada número és una hora del dia i cada disc, la cançó que més escolto a aquella hora. Al centre, el que acostumo a escoltar ara mateix.", "c2hint": "Passa el ratolí per sobre d'una hora<br>Clica per escoltar-la · Baixa per veure els discos", "c3t": "Set<br>discos", "c4t": "La meva setmana<br>i la música", "c4q": "Què escolto cada dia de la setmana segons el que faig?<span>Fes scroll per saber-ho ↓</span>", "tip0": "Posa un disc per començar.", "cap3": "Arrossega un disc fins a la safata, o clica'l, per escoltar-lo.", "back3": "Torna al rellotge ↑", "eject": "Expulsa el disc", "playing": "Sonant · ", "clkAt": "sol sonar cap a aquesta hora", "clkPl": " reproduccions a aquesta hora", "clkOn": " · sonant", "now": "ara", "clkNow": "Sonant: ", "clkUs": "A aquesta hora sol sonar", "qA": "Quin és el meu artista més escoltat?", "qe": "Una última pregunta", "qh": "Quin creus que ha estat el meu artista més escoltat?", "qi": "Són els artistes dels set discos. Tria'n un.", "qn": "Tria un artista per continuar.", "disc1": " disc", "discN": " discos", "qwin": "El més escoltat", "qyou": "La teva resposta", "qok": "Sí, és Rojuu!", "qko": "No, és Rojuu.", "qokd": "Has encertat: és, de lluny, l'artista que més he escoltat aquest any. El segon, bosco herrero, es queda en 3.999 minuts.", "n1b": "4.698 min", "n1s": "escoltant Rojuu: 78 hores i 18 minuts", "n2b": "1.879", "n2s": "reproduccions de 66 cançons seves", "n3b": "275 dies", "n3s": "dels 363 amb música el vaig posar almenys un cop", "n4b": "9 %", "n4s": "de tot el que vaig escoltar en l'any, núm. 1 de 1.231 artistes", "again": "Torna-ho a provar", "ch1": "Minuts per dia de la setmana", "ch2": "Minuts per hora del dia", "ch3": "Dades", "h1s": "El seu dia de la setmana", "h1b": "Dijous · 773 min", "h2s": "La seva hora", "h2b": "De 16:00 a 17:00", "h3s": "Dia rècord", "h3b": "24 set. 2026 · 3 h 3 min", "h4s": "Millor mes", "h4b": "Setembre 2026 · 987 min", "h5s": "Cançó més escoltada", "go5": "Baixa per escoltar la seva cançó més escoltada<span>↓</span>", "bk4": "↑ Puja per tornar als discos", "f5A": "UN PASEO MÁS, de Rojuu", "f5e": "Per acabar", "f5s": "Rojuu. La cançó que més he escoltat del meu artista més escoltat, i la segona de tot el meu any.", "f5n1": "escoltant-la", "f5n2": "reproduccions", "f5n3b": "58 dies", "f5n3": "des del 12 de febr.", "f5h": "Clica el vinil per aturar-la o tornar-la a posar.", "f5v": "Reprodueix o posa en pausa UN PASEO MÁS", "f5c": "Portada del disc de Rojuu", "bk5": "↑ Puja per tornar a les dades", "days": [["Dilluns", "Comença la setmana i necessito arrencar. Classe de 9:30 a 13:00, els nens a la tarda i dansa a les 17:30: el dia més llarg, amb la cançó que més sona als meus matins d'universitat."], ["Dimarts", "Ja he agafat el ritme. Universitat al matí i tarda amb els nens; xicu és el que més poso entre classe i classe."], ["Dimecres", "Meitat de setmana: el cansament comença a pesar i tot costa una mica més. Una cançó per aguantar fins al final del dia."], ["Dijous", "Últim dia amb els nens. Rojuu m'acompanya a totes hores i avui li demano un motiu més per acabar la setmana."], ["Divendres", "S'acaba la setmana i em sobra energia. La poso alta per tancar les classes i començar el cap de setmana."], ["Dissabte", "Sense horaris. Surto, veig gent i tot sembla una mica millor; el cap de setmana és quan més escolto Rojuu."], ["Diumenge", "Dia lent. Estic més pensativa, ordeno la setmana que ve i poso alguna cosa tranquil·la."]], "wd": ["Dl", "Dt", "Dc", "Dj", "Dv", "Ds", "Dg"]}, "en": {"title": "My Daily Frequencies", "home": "Home", "i0h": "What do I listen to the most?", "i0s": "A year of my Spotify, from October 2025 to October 2026, turned into records.", "i0g": "Scroll to find out<span>↓</span>", "lng": "Language", "navA": "Sections", "nav1": "Albums", "nav2": "Hours", "nav3": "Week", "nav4": "Records", "nav5": "Artist", "c1e": "My most-played songs", "c1h": "My CD collection", "c1d": "Each CD is one of the 24 songs I've listened to most on Spotify this past year, from October 2025 to October 2026. Hover over them to see them and click one to play it.", "c1hint": "Hover over the albums<br>Click one to play it", "c1go": "The hours<span>↓</span>", "song": "Song", "open": "Open in Spotify ↗", "back1": "← Back to the albums", "c2e": "My hours", "c2h": "My day is a clock", "c2d": "Each number is an hour of the day and each record is the song I play most at that hour. In the middle, what I usually listen to right now.", "c2hint": "Hover over an hour<br>Click to play it · Scroll down to see the records", "c3t": "Seven<br>records", "c4t": "My week<br>and music", "c4q": "What do I listen to each day of the week, depending on what I'm doing?<span>Scroll to find out ↓</span>", "tip0": "Put a disc in to start.", "cap3": "Drag a disc into the tray, or click it, to play it.", "back3": "Back to the clock ↑", "eject": "Eject disc", "playing": "Playing · ", "clkAt": "usually plays around this time", "clkPl": " plays at this hour", "clkOn": " · playing", "now": "now", "clkNow": "Playing: ", "clkUs": "Usually playing at this hour", "qA": "Who is my most-played artist?", "qe": "One last question", "qh": "Who do you think was my most-played artist?", "qi": "These are the artists from the seven records. Pick one.", "qn": "Pick an artist to continue.", "disc1": " record", "discN": " records", "qwin": "Most played", "qyou": "Your answer", "qok": "Yes, it's Rojuu!", "qko": "No, it's Rojuu.", "qokd": "You got it: by far the artist I listened to most this year. Second place, bosco herrero, stays at 3,999 minutes.", "n1b": "4,698 min", "n1s": "listening to Rojuu: 78 hours and 18 minutes", "n2b": "1,879", "n2s": "plays of 66 of his songs", "n3b": "275 days", "n3s": "out of 363 days with music, I played him at least once", "n4b": "9%", "n4s": "of everything I listened to this year, no. 1 of 1,231 artists", "again": "Try again", "ch1": "Minutes per day of the week", "ch2": "Minutes per hour of the day", "ch3": "Facts", "h1s": "His day of the week", "h1b": "Thursday · 773 min", "h2s": "His hour", "h2b": "16:00 to 17:00", "h3s": "Record day", "h3b": "24 Sept 2026 · 3 h 3 min", "h4s": "Best month", "h4b": "September 2026 · 987 min", "h5s": "Most-played song", "go5": "Scroll down to hear his most-played song<span>↓</span>", "bk4": "↑ Scroll up to go back to the records", "f5A": "UN PASEO MÁS, by Rojuu", "f5e": "To finish", "f5s": "Rojuu. The song I played most from my most-played artist, and number two of my whole year.", "f5n1": "listening to it", "f5n2": "plays", "f5n3b": "58 days", "f5n3": "since 12 Feb", "f5h": "Click the vinyl to stop it or play it again.", "f5v": "Play or pause UN PASEO MÁS", "f5c": "Rojuu's album cover", "bk5": "↑ Scroll up to go back to the stats", "days": [["Monday", "The week starts and I need to get going. Class from 9:30 to 13:00, the kids in the afternoon and dance at 17:30: the longest day, with the song that plays most on my university mornings."], ["Tuesday", "I've found my rhythm. University in the morning and the kids in the afternoon; xicu is what I play most between classes."], ["Wednesday", "Midweek: tiredness starts to weigh on me and everything is a bit harder. A song to keep going until the end of the day."], ["Thursday", "Last day with the kids. Rojuu is with me all day long, and today I ask him for one more reason to finish the week."], ["Friday", "The week is ending and I have energy to spare. I turn it up to wrap up classes and start the weekend."], ["Saturday", "No schedule. I go out, see people and everything seems a bit better; the weekend is when I listen to Rojuu the most."], ["Sunday", "A slow day. I'm more thoughtful, I plan the week ahead and put on something calm."]], "wd": ["M", "T", "W", "T", "F", "S", "S"]}};
+const LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q&&LANGS[q])return q;const m=localStorage.getItem("mdf-lang");if(m&&LANGS[m])return m}catch(e){}
+ for(const l of (navigator.languages||[navigator.language||""])){const b=String(l).toLowerCase().split("-")[0];if(b==="ca"||b==="es"||b==="en")return b;if(b==="gl"||b==="eu")return "es"}
+ return "en"})(); // cualquier otro idioma: inglés
+LANGS.es.plY=" reproducciones en el último año";LANGS.ca.plY=" reproduccions l'últim any";LANGS.en.plY=" plays in the last year";
+LANGS.es.qkod=(a,m,r,d)=>"Has elegido a "+a+": "+m+" minutos, el n.º "+r+" de mi año. Rojuu le saca "+d+" minutos.";
+LANGS.ca.qkod=(a,m,r,d)=>"Has triat "+a+": "+m+" minuts, el núm. "+r+" del meu any. Rojuu li treu "+d+" minuts.";
+LANGS.en.qkod=(a,m,r,d)=>"You picked "+a+": "+m+" minutes, number "+r+" of my year. Rojuu is "+d+" minutes ahead.";
+const tr=k=>(LANGS[LANG][k]!==undefined?LANGS[LANG][k]:LANGS.es[k]);
+document.documentElement.lang=LANG;
+document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=tr(e.dataset.i)});
+document.querySelectorAll("[data-h]").forEach(e=>{e.innerHTML=tr(e.dataset.h)});
+document.querySelectorAll("[data-a]").forEach(e=>{e.setAttribute("aria-label",tr(e.dataset.a))});
+document.querySelectorAll(".lng0 button").forEach(b=>{b.classList.toggle("on",b.dataset.l===LANG);
+ b.addEventListener("click",()=>{try{localStorage.setItem("mdf-lang",b.dataset.l)}catch(e){}const u=new URL(location.href);u.searchParams.set("lang",b.dataset.l);location.href=u.href})});
+const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,LANG==="en"?",":".");
 // [id Spotify, título, artista, reproducciones (27 oct 2025 – 27 oct 2026), nº portada (0 = sin portada), color si no hay portada]
 const SONGS=[["6k436htnE7M4QXXWOjhTYZ", "La Pared", "Cupido", 92, 1, 2],
  ["7iAUtPnb6MkaKzKvm2j7ev", "3009valencia", "xicu", 91, 2, 1],
@@ -444,13 +465,13 @@ function build(){
  SONGS.forEach((s,i)=>{
   const wrap=document.createElement("div");wrap.className="case w";wrap.style.setProperty("--i",i);
   const c=document.createElement("div");c.className="case";c.style.pointerEvents="none";
-  face("cover",W,H,"translateX("+(-T/2)+"px) rotateY(-90deg)",c,'<img alt="Portada de '+s[1]+'" src="'+cov(i)+'" draggable="false"><i class="mk" style="left:0;top:0"></i><i class="mk" style="left:100%;top:0"></i><i class="mk" style="left:100%;top:100%"></i><i class="mk" style="left:0;top:100%"></i>');
+  face("cover",W,H,"translateX("+(-T/2)+"px) rotateY(-90deg)",c,'<img alt="'+s[1]+' · '+s[2]+'" src="'+cov(i)+'" draggable="false"><i class="mk" style="left:0;top:0"></i><i class="mk" style="left:100%;top:0"></i><i class="mk" style="left:100%;top:100%"></i><i class="mk" style="left:0;top:100%"></i>');
   face("back",W,H,"translateX("+(T/2)+"px) rotateY(90deg)",c);
   const sp=face("spine",T,H,"translateZ("+(W/2)+"px)",c);
   face("edge",T,W,"translateY("+(-H/2)+"px) rotateX(90deg)",c);
   face("edgeb",T,W,"translateY("+(H/2)+"px) rotateX(-90deg)",c);
   face("edgeb",T,H,"translateZ("+(-W/2)+"px) rotateY(180deg)",c);
-  const hit=document.createElement("button");hit.className="hit";hit.type="button";hit.setAttribute("aria-label","Abrir "+s[1]+", de "+s[2]);
+  const hit=document.createElement("button");hit.className="hit";hit.type="button";hit.setAttribute("aria-label",s[1]+" · "+s[2]);
   hit.style.cssText="width:"+W+"px;height:"+H+"px;left:"+(-W/2)+"px;top:"+(-H/2)+"px;transform:translateX("+(-T/2-1)+"px) rotateY(-90deg)";
   hit.addEventListener("pointerenter",()=>setHover(i));hit.addEventListener("pointerleave",()=>leaveHover(i));
   hit.addEventListener("focus",()=>setHover(i));hit.addEventListener("blur",()=>leaveHover(i));
@@ -529,7 +550,7 @@ function openSong(i){
  hero.style.transition="";
  requestAnimationFrame(()=>{hero.style.transform="matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,"+z.l+","+z.t+",0,1)"});
  pin.classList.add("open");
- const s=SONGS[i];$("t").textContent=s[1];$("a").textContent=s[2];$("pl").textContent=s[3]+" reproducciones en el último año";
+ const s=SONGS[i];$("t").textContent=s[1];$("a").textContent=s[2];$("pl").textContent=s[3]+tr("plY");
  $("alt").href="https://open.spotify.com/track/"+s[0];$("alt").classList.remove("show");
  setTimeout(()=>{if(sel!==i)return;o3=makeO3(i);o3.style.pointerEvents="auto";o3.style.cursor="pointer";o3.onclick=()=>{if(ctrl)ctrl.togglePlay();else o3.classList.toggle("spin")};
   if(hero){hero.remove();hero=null}
@@ -626,12 +647,12 @@ rcs.forEach(o=>{
 function rTxt(){
  const now=new Date(),cur=now.getHours();
  if(rH>=0){const o=rcs[rH];
-  $("tm").textContent=pad(rH)+":"+pad(HMIN[rH]);$("rg").textContent="la escuchas sobre esta hora";
-  $("sg").textContent=o.ti;$("sa").textContent=o.ar;$("sp2").textContent=o.n+" reproducciones a esta hora"+(rSel===rH?" · sonando":"")}
+  $("tm").textContent=pad(rH)+":"+pad(HMIN[rH]);$("rg").textContent=tr("clkAt");
+  $("sg").textContent=o.ti;$("sa").textContent=o.ar;$("sp2").textContent=o.n+tr("clkPl")+(rSel===rH?tr("clkOn"):"")}
  else{const o=rcs[cur];
-  $("tm").textContent=pad(now.getHours())+":"+pad(now.getMinutes());$("rg").textContent="ahora";
-  if(rSel>=0){const q=rcs[rSel];$("sg").textContent="Sonando: "+q.ti;$("sa").textContent=q.ar;$("sp2").textContent=""}
-  else{$("sg").textContent="A esta hora sueles escuchar";$("sa").textContent=o.ti+" · "+o.ar;$("sp2").textContent=""}}
+  $("tm").textContent=pad(now.getHours())+":"+pad(now.getMinutes());$("rg").textContent=tr("now");
+  if(rSel>=0){const q=rcs[rSel];$("sg").textContent=tr("clkNow")+q.ti;$("sa").textContent=q.ar;$("sp2").textContent=""}
+  else{$("sg").textContent=tr("clkUs");$("sa").textContent=o.ti+" · "+o.ar;$("sp2").textContent=""}}
 }
 let rLast=0,rps=0,PP=0,PV=0,rTarget=0,rOn=false,s3On=false;
 let rWas=0;
@@ -686,13 +707,14 @@ const goS=n=>{if(sel>=0)return;setIntro(false);stopMusic();scrub=false;let t=cla
 /* ===== tercer scroll: se abren las cajas y caen los CD ===== */
 const PICK=["SEPPUKU","3009valencia","SACRIFICIS","Dame Otro Motivo","UUUU AAAA","Quién Dijo Que Este Mundo Estaba Tan Mal","zarcillos de plata"];
 // un día de la semana por disco (mismo orden que PICK): [día, por qué suena ese día]
-const DAYS=[["Lunes","Empieza la semana y necesito arrancar. Clase de 9:30 a 13:00, los niños por la tarde y danza a las 17:30: el día más largo, con la canción que más suena en mis mañanas de universidad."],
+const DAYS_ES=[["Lunes","Empieza la semana y necesito arrancar. Clase de 9:30 a 13:00, los niños por la tarde y danza a las 17:30: el día más largo, con la canción que más suena en mis mañanas de universidad."],
  ["Martes","Ya he cogido el ritmo. Universidad por la mañana y tarde con los niños; xicu es lo que más pongo entre clase y clase."],
  ["Miércoles","Mitad de semana: el cansancio empieza a pesar y todo cuesta un poco más. Una canción para aguantar hasta el final del día."],
  ["Jueves","Último día con los niños. Rojuu me acompaña a todas horas y hoy le pido un motivo más para acabar la semana."],
  ["Viernes","Se acaba la semana y me sobra energía. La pongo alta para cerrar las clases y empezar el fin de semana."],
  ["Sábado","Sin horarios. Salgo, veo a gente y todo parece un poco mejor; el fin de semana es cuando más escucho a Rojuu."],
  ["Domingo","Día lento. Estoy más pensativa, ordeno la semana que viene y pongo algo tranquilo."]];
+const DAYS=LANGS[LANG].days||DAYS_ES;
 const PILE=[[-.8,-.3,-24],[.02,-.42,12],[.68,-.3,38],[-.4,.18,62],[.8,.24,-36],[-1.05,.32,8],[.16,.4,-14]]; // posición en el montón (en diámetros) y giro
 const st3=$("st3"),bk3=$("bk3"),drv=$("drv"),tip3=$("tip3");
 const easeOut=x=>1-Math.pow(1-x,3);
@@ -702,23 +724,23 @@ const D3=PICK.map((ti,j)=>{const o=rcs.find(q=>q.ti===ti);o.s3=j;const src=cov(o
  jc.innerHTML='<div class="tr3"></div><div class="dk"><div class="cd3"></div></div><div class="ld3"><img alt="" draggable="false"></div>';
  jc.querySelector(".cd3").style.setProperty("--cv","url('"+src+"')");jc.querySelector("img").src=src;
  const cd=document.createElement("div");cd.className="cdw";cd.innerHTML='<div class="cd3" role="button" tabindex="0"></div>';
- const hit=cd.firstChild;hit.style.setProperty("--cv","url('"+src+"')");hit.setAttribute("aria-label","Poner "+o.ti+", de "+o.ar);
+ const hit=cd.firstChild;hit.style.setProperty("--cv","url('"+src+"')");hit.setAttribute("aria-label",o.ti+" · "+o.ar);
  st3.appendChild(jc);st3.appendChild(cd);
  return {o,j,jc,ld:jc.querySelector(".ld3"),dk:jc.querySelector(".dk"),cd,hit,px:PILE[j][0],py:PILE[j][1],pr:PILE[j][2],ax:0,ay:0,ar:0,as:0,z:j}});
 let s3Was=0,ins=-1,dragging=null,hov3=-1,zTop=10;
 let tipK="",tipV=0;
 function tipH(w){if(tipK===w)return tipV;const c=tip3.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));c.className="tip3 below day on";c.style.cssText="visibility:hidden;left:0;top:0;transform:none;max-width:"+(w-32)+"px";
- let L=0;DAYS.forEach(d=>{if(d[1].length>DAYS[L][1].length)L=DAYS.indexOf(d)});c.querySelector(".dn").textContent=DAYS[L][0];c.querySelector("p").textContent=DAYS[L][1];c.querySelector("span").textContent="Sonando · Quién Dijo Que Este Mundo Estaba Tan Mal — Rojuu";
+ let L=0;DAYS.forEach(d=>{if(d[1].length>DAYS[L][1].length)L=DAYS.indexOf(d)});c.querySelector(".dn").textContent=DAYS[L][0];c.querySelector("p").textContent=DAYS[L][1];c.querySelector("span").textContent=tr("playing")+"Quién Dijo Que Este Mundo Estaba Tan Mal — Rojuu";
  tip3.parentNode.appendChild(c);tipV=c.offsetHeight;c.remove();tipK=w;return tipV}
 function g3(){const w=innerWidth,h=innerHeight,nw=w<700,D=nw?Math.min(w*.28,h*.16):Math.min(w*.19,h*.26),DW=D*1.32,DH=DW*1.1,top=-h/2+h*(nw?.15:.04),S=Math.min(w*.1,h*.2);
  let py=h*(nw?.2:.22);if(nw){const tb=top+DH+12+tipH(w)+14;py=Math.max(py,Math.min(tb+.95*D,h/2-74-.95*D))}
  return {w,h,D,DW,DH,top,S,gap:S*1.28,py,rc:{x:0,y:top+DH*185/330,d:DW*244/300}}}
 function dayUpd(){const on=ins>=0,j=on?ins:hov3;tip3.classList.toggle("day",j>=0);
- if(j>=0){const o=D3[j].o;$("dn").textContent=DAYS[j][0];$("tipt").textContent=(on?"Sonando · ":"")+o.ti+" — "+o.ar;$("dd").textContent=DAYS[j][1]}
- else{$("dn").textContent="";$("dd").textContent="";$("tipt").textContent="Mete un disco para empezar."}}
+ if(j>=0){const o=D3[j].o;$("dn").textContent=DAYS[j][0];$("tipt").textContent=(on?tr("playing"):"")+o.ti+" — "+o.ar;$("dd").textContent=DAYS[j][1]}
+ else{$("dn").textContent="";$("dd").textContent="";$("tipt").textContent=tr("tip0")}}
 function tipSet(){dayUpd();const on=ins>=0;tip3.classList.toggle("on",on);$("pl3").classList.toggle("on",on);
  if(on)$("tipa").href="https://open.spotify.com/track/"+D3[ins].o.id;
- $("ej3").textContent=on?"Expulsar disco":"Volver al reloj ↑"}
+ $("ej3").textContent=on?tr("eject"):tr("back3")}
 function insert(j){ins=j;tipSet();playId(D3[j].o.id)}
 function eject(){if(ins<0)return;ins=-1;tipSet();try{if(ctrl&&ctrl.pause)ctrl.pause()}catch(e){}}
 $("ej3").addEventListener("click",()=>{if(ins>=0)eject();else goS(2)});
@@ -780,19 +802,18 @@ function s3Frame(sps,dt){
 /* ===== cuarto scroll: ¿cuál es mi artista más escuchado? ===== */
 // [artista, portadas de sus discos, minutos, reproducciones, puesto en el año] · datos del historial de Spotify (27 oct 2025 – 27 oct 2026)
 const ART=[["xicu",[2,7],2429,992,3],["RALY",[5],2262,1030,4],["Rojuu",[3,17],4698,1879,1],["Judeline",[4],654,289,16],["yyy891",[19],471,274,23]];
-const RW=[657,716,645,773,562,708,638],RWL=["L","M","X","J","V","S","D"];
+const RW=[657,716,645,773,562,708,638],RWL=tr("wd");
 const RH=[172,46,54,34,23,15,30,78,193,254,155,307,302,414,236,214,459,225,166,248,406,261,213,194];
-const pin4=$("pin4"),q5=$("q5"),fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const pin4=$("pin4"),q5=$("q5"),fmt=nf;
 ART.forEach((a,k)=>{const b=document.createElement("button");b.type="button";b.className="a4";b.dataset.k=k;
- b.innerHTML='<span class="cv">'+a[1].map(n=>'<i style="background-image:url('+COVERS[n-1]+')"></i>').join("")+'</span><b>'+a[0]+'</b><small>'+a[1].length+(a[1].length>1?" discos":" disco")+'</small><span class="tag"></span>';
+ b.innerHTML='<span class="cv">'+a[1].map(n=>'<i style="background-image:url('+COVERS[n-1]+')"></i>').join("")+'</span><b>'+a[0]+'</b><small>'+a[1].length+(a[1].length>1?tr("discN"):tr("disc1"))+'</small><span class="tag"></span>';
  b.addEventListener("click",()=>answer(k));$("art4").appendChild(b)});
 function bars(el,vals,labels,every){const mx=Math.max(...vals);el.innerHTML=vals.map((v,i)=>'<div title="'+labels[i]+': '+fmt(v)+' min"><i class="'+(v===mx?"pk":"")+'" style="height:'+(v/mx*100*.82).toFixed(1)+'%;animation-delay:'+(i*0.025).toFixed(3)+'s"></i><small>'+(i%every?"&nbsp;":labels[i])+'</small></div>').join("")}
 function answer(k){if(q5.classList.contains("done"))return;const a=ART[k],ok=a[0]==="Rojuu";
  document.querySelectorAll(".a4").forEach(b=>{const j=+b.dataset.k,w=ART[j][0]==="Rojuu";b.classList.toggle("win",w);b.classList.toggle("pick",j===k);b.setAttribute("aria-disabled","true");
-  b.querySelector(".tag").textContent=w?"El más escuchado":(j===k?"Tu respuesta":"")});
- $("vd").className="vd "+(ok?"ok":"ko");$("vd").textContent=ok?"¡Sí, es Rojuu!":"No, es Rojuu.";
- $("vs").textContent=ok?"Has acertado: es, con diferencia, el artista que más he escuchado este año. El segundo, bosco herrero, se queda en 3.999 minutos.":
-  "Has elegido a "+a[0]+": "+fmt(a[2])+" minutos, el n.º "+a[4]+" de mi año. Rojuu le saca "+fmt(4698-a[2])+" minutos.";
+  b.querySelector(".tag").textContent=w?tr("qwin"):(j===k?tr("qyou"):"")});
+ $("vd").className="vd "+(ok?"ok":"ko");$("vd").textContent=ok?tr("qok"):tr("qko");
+ $("vs").textContent=ok?tr("qokd"):tr("qkod")(a[0],fmt(a[2]),a[4],fmt(4698-a[2]));
  bars($("bw"),RW,RWL,1);bars($("bh"),RH,RH.map((_,i)=>String(i).padStart(2,"0")),3);
  q5.classList.add("done");pin4.classList.add("ans");setTimeout(()=>{const r=$("res4").getBoundingClientRect();if(r.top>innerHeight*.55)q5.scrollTo({top:q5.scrollTop+r.top-innerHeight*.18,behavior:"smooth"})},120)}
 function resetQ(){q5.classList.remove("done");pin4.classList.remove("ans");q5.scrollTop=0;document.querySelectorAll(".a4").forEach(b=>{b.classList.remove("win","pick");b.removeAttribute("aria-disabled")})}
@@ -813,7 +834,7 @@ function s4Frame(p){if(Math.abs(p-s4p)<.0005)return;s4p=p;const e=ease(p);
 /* ===== quinto scroll: la portada de UN PASEO MÁS se convierte en vinilo y suena ===== */
 const PASEO="4H6OkZ21dupcI5NR4UAf5y",fin5=$("fin5"),vin5=$("vin5");
 let s5p=-1,s5In=false,s5Played=false,p5Paused=true,ndT=0;
-function nudge(){const now=performance.now();if(now-ndT<700)return;ndT=now;const h=q5.querySelector(".qh");h.textContent="Elige un artista para seguir.";h.classList.remove("nudge");void h.offsetWidth;h.classList.add("nudge")}
+function nudge(){const now=performance.now();if(now-ndT<700)return;ndT=now;const h=q5.querySelector(".qh");h.textContent=tr("qn");h.classList.remove("nudge");void h.offsetWidth;h.classList.add("nudge")}
 function s5Frame(p){if(Math.abs(p-s5p)<.0005)return;s5p=p;
  const a=ease(clamp(p/.5,0,1)),b=ease(clamp((p-.35)/.65,0,1));
  q5.style.visibility=p>.5?"hidden":"";if(p===0){q5.style.opacity="1";q5.style.transform="none"}else{q5.style.opacity=(1-a).toFixed(3);q5.style.transform="translateY("+(-a*40).toFixed(1)+"px)"}
